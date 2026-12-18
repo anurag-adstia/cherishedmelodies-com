@@ -34,10 +34,10 @@ npm start                             # NODE_ENV=production, one process on $POR
 With Docker (one image, one container):
 
 ```bash
-docker compose up --build             # uses server/.env, serves on http://localhost:4000
+docker compose --env-file server/.env up --build   # serves on http://localhost:4000
 ```
 
-The image runs in production mode, so `server/.env` needs real music and payment providers (or `REQUIRE_PAYMENT=false`) and a public `API_PUBLIC_URL`. Records and audio live in the `app-data` volume at `/data`. On a host without Compose: `docker build -t melodyfortwo .` then `docker run -p 4000:4000 --env-file server/.env -e NODE_ENV=production -e DATA_FILE=/data/db.json -e LOCAL_STORAGE_DIR=/data/storage -v melodyfortwo-data:/data melodyfortwo`. `NEXT_PUBLIC_*` values are baked in at build time; change them with `--build-arg`.
+The image runs in production mode, so `server/.env` needs real music and payment providers (or `REQUIRE_PAYMENT=false`) and a public `API_PUBLIC_URL`. Records and audio live in the `app-data` volume at `/data`. On Coolify, paste `server/.env` into Environment Variables (then set `API_PUBLIC_URL` to the live domain); `docker-compose.yml` lists every variable, which is what makes Coolify pass them into the container. On a host without Compose: `docker build -t melodyfortwo .` then `docker run -p 4000:4000 --env-file server/.env -e NODE_ENV=production -e DATA_FILE=/data/db.json -e LOCAL_STORAGE_DIR=/data/storage -v melodyfortwo-data:/data melodyfortwo`. `NEXT_PUBLIC_*` values are baked in at build time; change them with `--build-arg`.
 
 Set `SERVE_CLIENT=false` in `server/.env` to run the API alone (then run `client` with `npm run dev` and `NEXT_PUBLIC_API_URL=http://localhost:4000`).
 

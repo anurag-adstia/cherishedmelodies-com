@@ -1,16 +1,43 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_REQUIRE_PAYMENT: ${REQUIRE_PAYMENT:-false}
     image: melodyfortwo
-    env_file:
-      - path: server/.env
-        required: false
     environment:
       NODE_ENV: production
       PORT: 4000
       DATA_FILE: /data/db.json
       LOCAL_STORAGE_DIR: /data/storage
       SERVE_CLIENT: "true"
+      CLIENT_DIR: ../client
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      API_PUBLIC_URL: ${API_PUBLIC_URL:?set API_PUBLIC_URL to the public URL of the site}
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-30d}
+      DOWNLOAD_URL_TTL_SECONDS: ${DOWNLOAD_URL_TTL_SECONDS:-900}
+      REQUIRE_PAYMENT: ${REQUIRE_PAYMENT:-false}
+      GENERATION_CONCURRENCY: ${GENERATION_CONCURRENCY:-2}
+      GENERATION_MAX_ATTEMPTS: ${GENERATION_MAX_ATTEMPTS:-3}
+      LYRICS_PROVIDER: ${LYRICS_PROVIDER:-claude}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-5}
+      MAX_LYRIC_VERSIONS: ${MAX_LYRIC_VERSIONS:-4}
+      MUSIC_PROVIDER: ${MUSIC_PROVIDER:-elevenlabs}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_MUSIC_MODEL: ${ELEVENLABS_MUSIC_MODEL:-music_v1}
+      ELEVENLABS_TIMEOUT_MS: ${ELEVENLABS_TIMEOUT_MS:-240000}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+      EMAIL_DRIVER: ${EMAIL_DRIVER:-log}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM: ${EMAIL_FROM:-Melody for Two <hello@melodyfortwo.com>}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      PROVIDER_COST_ESTIMATE_MINOR: ${PROVIDER_COST_ESTIMATE_MINOR:-2740}
     ports:
       - "4000:4000"
     volumes:
