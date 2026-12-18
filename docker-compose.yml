@@ -2,7 +2,9 @@ services:
   app:
     build: .
     image: melodyfortwo
-    env_file: server/.env
+    env_file:
+      - path: server/.env
+        required: false
     environment:
       NODE_ENV: production
       PORT: 4000
