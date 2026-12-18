@@ -21,8 +21,8 @@ export const PLANS: Record<PlanId, Plan> = {
 /** Hard product rule: no generated song may exceed this. */
 export const MAX_SONG_SECONDS = 120;
 
-/** Target length per option. Always ≤ MAX_SONG_SECONDS. */
-export const DURATION_SECONDS: Record<DurationOption, number> = { short: 60, standard: 120 };
+/** Requested audio length per option. Standard should land between 1:20 and 1:35. Always ≤ MAX_SONG_SECONDS. */
+export const DURATION_SECONDS: Record<DurationOption, number> = { short: 60, standard: 90 };
 
 const DURATION_RANK: Record<DurationOption, number> = { short: 0, standard: 1 };
 

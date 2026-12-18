@@ -130,13 +130,14 @@ Every song endpoint must verify that the authenticated user owns the song.
 
 ## Song length limit
 
-**No generated song may exceed 2 minutes (120 s).** This is a hard product rule and it shapes the lyrics, not just the audio request:
+**A standard song should land between 1:20 and 1:35, and no generated song may ever exceed 2 minutes (120 s).** This shapes the lyrics, not just the audio request:
 
-- Plans: Short ≈ 60 s, Standard ≤ 120 s. There is no longer option.
-- The music API request always sends `music_length_ms ≤ 120000`.
-- Lyrics are written to a line budget per length (avg. sung line ≈ 3.6 s, plus instrumental intro/outro):
-  - Short (≈60 s): intro 1 · verse 4 · chorus 4 · outro 1 (10 lines)
-  - Standard (≤120 s): intro 1 · verse 4 · pre-chorus 2 · chorus 4 · verse 4 · bridge 2 · chorus 4 · outro 2 (23 lines)
+- Plans: Short ≈ 60 s, Standard ≈ 90 s requested (target 1:28, max 1:35). There is no longer option.
+- The music API request sends `music_length_ms = 90000` for Standard and never more than 120000.
+- Lyrics are written to a line budget per length (≈5 s per sung line for a slow, soft delivery; the music plan adds an 8 s instrumental intro and a 6 s outro with no lyrics, and gives each sung section time in proportion to its line count so nothing is rushed):
+  - Short (≈50 s): verse 4 · chorus 3 (7 lines)
+  - Standard (≈90 s): verse 4 · chorus 3 · verse 4 · chorus 3 (14 lines, ≈1:28 estimated)
+  - Lines are 5–8 words with an even syllable count; the chorus repeats word for word.
 - The Claude system prompt must state the target length, the max, and the per-section line counts, and must be asked to return only that structure.
 - The backend validates the returned lyrics against the budget (`estimateDurationSeconds`) before saving, and the UI blocks approval when an edit pushes the estimate over the cap.
 

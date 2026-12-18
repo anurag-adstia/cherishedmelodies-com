@@ -6,6 +6,7 @@ import * as api from "@/lib/api";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { StatTile } from "@/components/ui/StatTile";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SongCard } from "@/components/songs/SongCard";
 import { cn } from "@/lib/cn";
@@ -34,6 +35,23 @@ export function DashboardClient() {
   const [filter, setFilter] = useState<Filter>("all");
   const [loaded, setLoaded] = useState(api.USE_MOCK_API);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<Song | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const confirmDelete = async () => {
+    if (!pendingDelete) return;
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      await api.deleteSong(pendingDelete.id);
+      setPendingDelete(null);
+    } catch (err) {
+      setDeleteError(err instanceof Error ? err.message : "Could not delete this song.");
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   useEffect(() => {
     if (api.USE_MOCK_API) return;
@@ -136,9 +154,28 @@ export function DashboardClient() {
             }
           />
         ) : (
-          visible.map((song) => <SongCard key={song.id} song={song} />)
+          visible.map((song) => <SongCard key={song.id} song={song} onDelete={setPendingDelete} />)
         )}
       </div>
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title={`Delete “${pendingDelete?.title ?? `Song for ${pendingDelete?.recipientName ?? ""}`}”?`}
+        description={
+          pendingDelete?.status === "COMPLETED"
+            ? "The lyrics and the generated audio will be removed permanently. This cannot be undone."
+            : "The draft and its lyrics will be removed permanently. This cannot be undone."
+        }
+        confirmLabel="Delete song"
+        busy={deleting}
+        error={deleteError}
+        onConfirm={confirmDelete}
+        onCancel={() => {
+          if (deleting) return;
+          setPendingDelete(null);
+          setDeleteError(null);
+        }}
+      />
     </div>
   );
 }

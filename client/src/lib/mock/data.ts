@@ -87,7 +87,7 @@ function completedSong(seed: SeedBase, createdAt: string, audioIndex: number): S
       url: SAMPLE_AUDIO_URLS[audioIndex % SAMPLE_AUDIO_URLS.length],
       mimeType: "audio/mpeg",
       sizeBytes: 2_950_000 + audioIndex * 120_000,
-      durationSeconds: song.duration === "short" ? 62 : 116,
+      durationSeconds: song.duration === "short" ? 62 : 89,
       createdAt: completedAt,
     },
   ];

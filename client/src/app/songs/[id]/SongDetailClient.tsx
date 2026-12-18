@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { AudioPlayer } from "@/components/songs/AudioPlayer";
 import { GenerationProgress } from "@/components/songs/GenerationProgress";
 import { LyricsView } from "@/components/songs/LyricsView";
@@ -34,6 +35,7 @@ export function SongDetailClient({ songId }: { songId: string }) {
   const [reported, setReported] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [loaded, setLoaded] = useState(api.USE_MOCK_API);
   const inFlight = song ? api.isInFlight(song) : false;
 
@@ -115,9 +117,15 @@ export function SongDetailClient({ songId }: { songId: string }) {
   };
 
   const remove = async () => {
-    if (!window.confirm("Delete this song and its lyrics? This cannot be undone.")) return;
-    await run("delete", () => api.deleteSong(song.id));
-    router.push("/dashboard");
+    setBusy("delete");
+    setActionError(null);
+    try {
+      await api.deleteSong(song.id);
+      router.push("/dashboard");
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Could not delete this song.");
+      setBusy(null);
+    }
   };
 
   // ---- Pre-generation states ----
@@ -163,9 +171,23 @@ export function SongDetailClient({ songId }: { songId: string }) {
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
-          <Button variant="ghost" size="sm" icon={<Trash2 className="size-4" />} onClick={remove} loading={busy === "delete"}>
+          <Button variant="ghost" size="sm" icon={<Trash2 className="size-4" />} onClick={() => setConfirmDelete(true)} loading={busy === "delete"}>
             Delete
           </Button>
+          <ConfirmDialog
+            open={confirmDelete}
+            title={`Delete “${title}”?`}
+            description={
+              song.status === "COMPLETED"
+                ? "The lyrics and the generated audio will be removed permanently. This cannot be undone."
+                : "The song and its lyrics will be removed permanently. This cannot be undone."
+            }
+            confirmLabel="Delete song"
+            busy={busy === "delete"}
+            error={busy === "delete" ? null : actionError}
+            onConfirm={remove}
+            onCancel={() => busy !== "delete" && setConfirmDelete(false)}
+          />
         </div>
       </div>
 

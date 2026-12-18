@@ -6,17 +6,24 @@ import type { DurationOption, LyricSection, LyricsContent } from "./types.js";
  * shows the estimate and blocks approval; the server enforces it.
  */
 
-/** Average length of one sung line at a typical 90–110 BPM pop tempo. */
-export const SECONDS_PER_LINE = 3.6;
+/**
+ * Time one sung line gets in a slow, soft ballad, including the space after
+ * it for the melody to carry. Denser than this and the model rushes the words.
+ */
+export const SECONDS_PER_LINE = 5;
 
-/** Instrumental lead-in / tail and section breathing room, in seconds. */
-const SECTION_PADDING: Record<LyricSection["type"], number> = {
-  intro: 5,
+/** Every song gets an instrumental intro and outro that carry no lyrics. */
+export const INSTRUMENTAL_INTRO_SECONDS = 8;
+export const INSTRUMENTAL_OUTRO_SECONDS = 6;
+
+/** Breathing room between sections, in seconds. */
+export const SECTION_PADDING: Record<LyricSection["type"], number> = {
+  intro: 2,
   verse: 1,
   pre_chorus: 0.5,
   chorus: 1,
   bridge: 1,
-  outro: 5,
+  outro: 2,
 };
 
 export interface LyricPlan {
@@ -27,27 +34,21 @@ export interface LyricPlan {
 
 export const LYRIC_PLANS: Record<DurationOption, LyricPlan> = {
   short: {
-    targetSeconds: 60,
-    maxSeconds: 75,
+    targetSeconds: 50,
+    maxSeconds: 65,
     structure: [
-      { type: "intro", lines: 1 },
       { type: "verse", lines: 4 },
-      { type: "chorus", lines: 4 },
-      { type: "outro", lines: 1 },
+      { type: "chorus", lines: 3 },
     ],
   },
   standard: {
-    targetSeconds: 110,
-    maxSeconds: MAX_SONG_SECONDS,
+    targetSeconds: 88,
+    maxSeconds: 95,
     structure: [
-      { type: "intro", lines: 1 },
       { type: "verse", lines: 4 },
-      { type: "pre_chorus", lines: 2 },
-      { type: "chorus", lines: 4 },
+      { type: "chorus", lines: 3 },
       { type: "verse", lines: 4 },
-      { type: "bridge", lines: 2 },
-      { type: "chorus", lines: 4 },
-      { type: "outro", lines: 2 },
+      { type: "chorus", lines: 3 },
     ],
   },
 };
@@ -56,9 +57,9 @@ export function lyricPlanFor(duration: string): LyricPlan {
   return LYRIC_PLANS[duration as DurationOption] ?? LYRIC_PLANS.standard;
 }
 
-/** Estimated sung length of a lyric sheet, in seconds. */
+/** Estimated length of the finished song for a lyric sheet, in seconds. */
 export function estimateDurationSeconds(content: LyricsContent): number {
-  let total = 0;
+  let total = INSTRUMENTAL_INTRO_SECONDS + INSTRUMENTAL_OUTRO_SECONDS;
   for (const section of content.sections) {
     const lines = section.lines.filter((l) => l.trim().length > 0).length;
     total += lines * SECONDS_PER_LINE + SECTION_PADDING[section.type];
@@ -69,7 +70,7 @@ export function estimateDurationSeconds(content: LyricsContent): number {
 /** Human-readable description of a plan for the lyric model. */
 export function describePlan(plan: LyricPlan): string {
   const parts = plan.structure.map((s) => `${s.type.replace("_", "-")} (${s.lines} line${s.lines === 1 ? "" : "s"})`);
-  return `${parts.join(", ")}; about ${plan.targetSeconds} seconds sung, never more than ${plan.maxSeconds} seconds.`;
+  return `${parts.join(", ")}. The music adds an instrumental intro and outro that you do not write. The whole song should be about ${plan.targetSeconds} seconds and never more than ${plan.maxSeconds} seconds, so keep lines short and leave room for the melody.`;
 }
 
 /**

@@ -114,13 +114,13 @@ export const STORY_PROMPTS: { label: string; starter: string }[] = [
 
 export const DURATIONS: Option<DurationOption>[] = [
   { value: "short", label: "Short", description: "About 1 minute" },
-  { value: "standard", label: "Standard", description: "Up to 2 minutes" },
+  { value: "standard", label: "Standard", description: "About 1½ minutes" },
 ];
 
-/** Target length per option. Nothing is ever generated beyond 120 seconds. */
+/** Requested audio length per option. Standard lands around 1:20–1:35; nothing is ever generated beyond 120 seconds. */
 export const DURATION_SECONDS: Record<DurationOption, number> = {
   short: 60,
-  standard: 120,
+  standard: 90,
 };
 
 export interface Plan {
@@ -146,7 +146,7 @@ export const PLANS: Plan[] = [
     priceMinor: 39900,
     tagline: "Our most popular pick.",
     features: [
-      "Up to 2 minutes of audio",
+      "About 1½ minutes of audio",
       "Personalized lyrics",
       "One lyric revision",
       "MP3 download",
@@ -160,7 +160,7 @@ export const PLANS: Plan[] = [
     priceMinor: 69900,
     tagline: "The full production.",
     features: [
-      "Up to 2 minutes of audio",
+      "About 1½ minutes of audio",
       "Personalized lyrics",
       "Unlimited lyric revisions",
       "One extra audio version",

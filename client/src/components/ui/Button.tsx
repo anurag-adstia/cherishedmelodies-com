@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -46,10 +46,11 @@ export function Button({
   loading,
   disabled,
   type = "button",
+  ref,
   ...rest
-}: StyleProps & ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean }) {
+}: StyleProps & ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean; ref?: Ref<HTMLButtonElement> }) {
   return (
-    <button type={type} disabled={disabled || loading} className={classesFor({ variant, size, className })} {...rest}>
+    <button ref={ref} type={type} disabled={disabled || loading} className={classesFor({ variant, size, className })} {...rest}>
       {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : icon}
       {children}
     </button>

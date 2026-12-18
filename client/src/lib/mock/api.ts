@@ -210,7 +210,7 @@ function advance(songId: string, jobId: string, stageIndex: number) {
   const now = new Date().toISOString();
 
   if (stage === "done") {
-    const durationSeconds = Math.min(MAX_SONG_SECONDS, song.duration === "short" ? 61 : 114);
+    const durationSeconds = Math.min(MAX_SONG_SECONDS, song.duration === "short" ? 61 : 88);
     const audioIndex = (song.jobs.length + song.id.length) % SAMPLE_AUDIO_URLS.length;
     patchSong(songId, (s) => ({
       ...s,

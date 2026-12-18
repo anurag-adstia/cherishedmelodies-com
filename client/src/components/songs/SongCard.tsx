@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Clock, Mic, Music2 } from "lucide-react";
+import { ChevronRight, Clock, Mic, Music2, Trash2 } from "lucide-react";
 import { formatDuration, formatRelative } from "@/lib/format";
 import { GENRES, OCCASIONS, RELATIONSHIPS, VOCALS, labelFor } from "@/lib/options";
 import type { Song } from "@/lib/types";
@@ -8,7 +8,7 @@ import { REQUIRE_PAYMENT } from "@/lib/api/http";
 
 const OCCASION_ICON = Object.fromEntries(OCCASIONS.map((o) => [o.value, o.icon]));
 
-export function SongCard({ song }: { song: Song }) {
+export function SongCard({ song, onDelete }: { song: Song; onDelete?: (song: Song) => void }) {
   const audio = song.assets.find((a) => a.assetType === "audio");
   const OccasionIcon = OCCASION_ICON[song.occasion] ?? Music2;
   const href =
@@ -19,14 +19,12 @@ export function SongCard({ song }: { song: Song }) {
         : `/songs/${song.id}`;
 
   return (
-    <Link
-      href={href}
-      className="card-hover group flex items-center gap-4 rounded-2xl border border-border bg-elevated p-4"
-    >
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand transition-all duration-300 group-hover:scale-110 group-hover:bg-brand group-hover:text-white">
+    <div className="card-hover group relative flex items-center gap-4 rounded-2xl border border-border bg-elevated p-4">
+      <Link href={href} className="absolute inset-0 rounded-2xl" aria-label={`Open ${song.title ?? `song for ${song.recipientName}`}`} />
+      <div className="pointer-events-none flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand transition-all duration-300 group-hover:scale-110 group-hover:bg-brand group-hover:text-white">
         <OccasionIcon className="size-5" />
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="pointer-events-none min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <p className="truncate font-semibold">{song.title ?? `Song for ${song.recipientName}`}</p>
           <StatusBadge status={song.status} />
@@ -46,7 +44,22 @@ export function SongCard({ song }: { song: Song }) {
           <span>{formatRelative(song.updatedAt)}</span>
         </div>
       </div>
-      <ChevronRight className="size-5 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5" />
-    </Link>
+      {onDelete ? (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onDelete(song);
+          }}
+          aria-label={`Delete ${song.title ?? `song for ${song.recipientName}`}`}
+          title="Delete"
+          className="relative z-10 flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg-subtle transition-colors hover:bg-danger-soft hover:text-danger"
+        >
+          <Trash2 className="size-4" />
+        </button>
+      ) : null}
+      <ChevronRight className="pointer-events-none size-5 shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5" />
+    </div>
   );
 }

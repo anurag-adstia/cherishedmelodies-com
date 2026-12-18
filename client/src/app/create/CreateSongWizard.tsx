@@ -25,12 +25,11 @@ const TOTAL_STEPS = 4;
  */
 const TEST_DEFAULTS: Partial<SongFormInput> | null = {
   relationship: "girlfriend",
-  recipientName: "Anjali",
+  recipientName: "Jasmine",
   genre: "pop",
   vocals: "female",
   language: "english",
-  story:
-    "I met her for the first time at the college fest. We talked until the lights went off and I knew. She makes every ordinary day feel like a festival.",
+  story: "I met her for the first time at the college fest.",
   contactEmail: "sachin@example.com",
   contactPhone: "+91 98765 43210",
 };

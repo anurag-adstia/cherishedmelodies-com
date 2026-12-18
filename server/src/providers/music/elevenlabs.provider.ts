@@ -1,7 +1,8 @@
 import { env } from "../../config/env.js";
 import { GenerationError } from "../../lib/errors.js";
 import { logger } from "../../lib/logger.js";
-import type { LyricsContent, SongBrief } from "../../shared/types.js";
+import { INSTRUMENTAL_INTRO_SECONDS, INSTRUMENTAL_OUTRO_SECONDS, SECONDS_PER_LINE, SECTION_PADDING } from "../../shared/lyricsBudget.js";
+import type { LyricsContent, LyricSection, SongBrief } from "../../shared/types.js";
 import type { MusicProvider, MusicRequest, MusicResult } from "./music.provider.js";
 
 const BASE_URL = "https://api.elevenlabs.io";
@@ -9,29 +10,36 @@ const MAX_AUDIO_BYTES = 60 * 1024 * 1024;
 const SECTION_MIN_MS = 3000;
 const SECTION_MAX_MS = 120_000;
 
+/*
+ * Every song is a personal gift, so the baseline is soft and intimate:
+ * gentle arrangements, a tender lead vocal, nothing loud or processed.
+ * Genres colour that baseline rather than replace it.
+ */
+const BASE_STYLES = ["soft", "intimate", "gentle arrangement", "warm and clean mix", "slow to mid tempo", "natural vocals"];
+
 const GENRE_STYLES: Record<string, string[]> = {
-  pop: ["pop", "catchy", "polished production", "radio-ready"],
-  country: ["country", "storytelling", "acoustic guitar", "pedal steel"],
-  rock: ["rock", "electric guitar", "live drums", "energetic"],
-  rnb: ["r&b", "smooth", "soulful vocals", "groove"],
-  jazz: ["jazz", "swing", "piano and upright bass", "brushed drums"],
-  gospel: ["gospel", "choir harmonies", "organ", "uplifting"],
-  rap: ["rap", "rhythmic verses", "tight drums", "confident delivery"],
-  hiphop: ["hip-hop", "boom bap drums", "rhythmic flow", "808 bass"],
+  pop: ["soft pop ballad", "gentle piano", "light acoustic guitar", "subtle strings", "light percussion"],
+  country: ["soft country ballad", "fingerpicked acoustic guitar", "gentle pedal steel", "storytelling"],
+  rock: ["soft rock ballad", "clean electric guitar", "gentle drums", "warm bass"],
+  rnb: ["smooth r&b ballad", "soft keys", "slow groove", "silky vocals"],
+  jazz: ["soft jazz ballad", "warm piano", "upright bass", "brushed drums", "late-night feel"],
+  gospel: ["soft gospel ballad", "warm organ", "gentle choir harmonies", "soulful"],
+  rap: ["melodic rap", "soft beat", "warm pads", "sung chorus", "laid-back delivery"],
+  hiphop: ["mellow lo-fi hip-hop", "soft beat", "warm keys", "sung chorus", "laid-back flow"],
 };
 
 const MOOD_STYLES: Record<string, string[]> = {
-  romantic: ["romantic", "tender", "heartfelt"],
-  happy: ["uplifting", "joyful", "bright"],
-  emotional: ["emotional", "moving", "cinematic"],
-  nostalgic: ["nostalgic", "wistful", "warm"],
-  energetic: ["energetic", "driving", "anthemic"],
+  romantic: ["romantic", "tender", "heartfelt", "dreamy", "loving"],
+  happy: ["warm", "joyful", "light", "smiling"],
+  emotional: ["emotional", "moving", "delicate", "cinematic strings"],
+  nostalgic: ["nostalgic", "wistful", "warm", "reflective"],
+  energetic: ["bright", "uplifting", "upbeat but gentle"],
 };
 
 const VOCAL_STYLES: Record<string, string[]> = {
-  male: ["male vocals", "clear lead vocal"],
-  female: ["female vocals", "clear lead vocal"],
-  surprise: ["expressive lead vocal"],
+  male: ["soft male vocals", "warm tender voice", "breathy intimate delivery", "sung close to the mic"],
+  female: ["soft female vocals", "sweet tender voice", "breathy intimate delivery", "sung close to the mic"],
+  surprise: ["soft tender lead vocal", "breathy intimate delivery", "sung close to the mic"],
 };
 
 const LANGUAGE_STYLES: Record<string, string[]> = {
@@ -122,8 +130,25 @@ export class ElevenLabsMusicProvider implements MusicProvider {
   }
 }
 
+/** Gentle shape per section: no "big hook" or key change, which push the model toward loud choruses. */
+function sectionStyles(type: string): string[] {
+  switch (type) {
+    case "intro":
+      return ["soft instrumental lead-in", "gentle"];
+    case "chorus":
+      return ["warm memorable melody", "tender", "slight lift, still soft"];
+    case "bridge":
+      return ["quiet and intimate", "stripped back"];
+    case "outro":
+      return ["soft fade", "gentle"];
+    default:
+      return ["gentle", "intimate"];
+  }
+}
+
 function styles(song: SongBrief): string[] {
   return [
+    ...BASE_STYLES,
     ...(GENRE_STYLES[song.genre] ?? [song.genre]),
     ...(MOOD_STYLES[song.mood] ?? [song.mood]),
     ...(VOCAL_STYLES[song.vocals] ?? []),
@@ -132,44 +157,99 @@ function styles(song: SongBrief): string[] {
   ];
 }
 
-const NEGATIVE_STYLES = ["low quality", "distorted", "off-key", "spoken word", "cover of an existing song"];
-
-/** Splits the requested duration across sections, weighting choruses and verses more heavily. */
-function sectionDurations(lyrics: LyricsContent, totalSeconds: number): number[] {
-  const weights = lyrics.sections.map((s) => (s.type === "intro" || s.type === "outro" ? 0.6 : s.type === "pre_chorus" ? 0.8 : 1));
-  const sum = weights.reduce((a, b) => a + b, 0);
-  return weights.map((w) => clamp(Math.round(((w / sum) * totalSeconds) * 1000), SECTION_MIN_MS, SECTION_MAX_MS));
-}
+const NEGATIVE_STYLES = [
+  "low quality",
+  "distorted",
+  "off-key",
+  "spoken word",
+  "cover of an existing song",
+  "aggressive",
+  "shouting",
+  "harsh vocals",
+  "belting",
+  "screaming",
+  "loud",
+  "heavy drums",
+  "distorted guitar",
+  "heavy autotune",
+  "robotic vocals",
+  "edm",
+  "club",
+  "noisy",
+];
 
 /** Only sung lines go to the model; the instrumental mock notes in parentheses are dropped. */
 function sungLines(lines: string[]): string[] {
   return lines.map((l) => l.trim()).filter((l) => l && !/^\(.*\)$/.test(l)).map((l) => l.slice(0, 200)).slice(0, 30);
 }
 
+interface PlannedSection {
+  name: string;
+  type: LyricSection["type"];
+  lines: string[];
+  durationMs: number;
+}
+
+/**
+ * Turns the lyric sheet into timed sections: a wordless instrumental intro,
+ * the sung sections with time in proportion to how many lines they carry
+ * (so nothing has to be rushed), and a wordless outro.
+ */
+function planSections(lyrics: LyricsContent, totalSeconds: number): PlannedSection[] {
+  const sung = lyrics.sections
+    .map((s, i) => ({ s, i, lines: sungLines(s.lines) }))
+    .filter((x) => x.lines.length > 0 && x.s.type !== "intro" && x.s.type !== "outro");
+  // Written intros/outros (older lyric sheets) still get sung inside the instrumental bookends.
+  const writtenIntro = lyrics.sections.find((s) => s.type === "intro" && sungLines(s.lines).length);
+  const writtenOutro = lyrics.sections.find((s) => s.type === "outro" && sungLines(s.lines).length);
+
+  const introSec = INSTRUMENTAL_INTRO_SECONDS;
+  const outroSec = INSTRUMENTAL_OUTRO_SECONDS;
+  const available = Math.max(20, totalSeconds - introSec - outroSec);
+  const wanted = sung.map((x) => x.lines.length * SECONDS_PER_LINE + SECTION_PADDING[x.s.type]);
+  const wantedTotal = wanted.reduce((a, b) => a + b, 0) || 1;
+  const scale = available / wantedTotal;
+
+  const sections: PlannedSection[] = [
+    { name: "Intro", type: "intro", lines: writtenIntro ? sungLines(writtenIntro.lines) : [], durationMs: introSec * 1000 },
+    ...sung.map((x, k) => ({
+      name: sectionName(lyrics, x.i),
+      type: x.s.type,
+      lines: x.lines,
+      durationMs: clamp(Math.round(wanted[k]! * scale * 1000), SECTION_MIN_MS, SECTION_MAX_MS),
+    })),
+    { name: "Outro", type: "outro", lines: writtenOutro ? sungLines(writtenOutro.lines) : [], durationMs: outroSec * 1000 },
+  ];
+  return sections;
+}
+
+/** Exposed for inspection and tests: the composition plan for a request, without calling the API. */
+export function buildCompositionPlan(input: MusicRequest, model: string = env.ELEVENLABS_MUSIC_MODEL) {
+  return model === "music_v1" ? buildV1Plan(input) : buildV2Plan(input);
+}
+
 function buildV1Plan({ song, lyrics, durationSeconds }: MusicRequest) {
-  const durations = sectionDurations(lyrics, durationSeconds);
   return {
     positive_global_styles: styles(song),
     negative_global_styles: NEGATIVE_STYLES,
-    sections: lyrics.sections.map((section, i) => ({
-      section_name: sectionName(lyrics, i),
-      positive_local_styles: section.type === "chorus" ? ["big hook", "memorable melody"] : section.type === "bridge" ? ["emotional lift", "key change"] : [],
-      negative_local_styles: [],
-      duration_ms: durations[i]!,
-      lines: sungLines(section.lines),
+    sections: planSections(lyrics, durationSeconds).map((section) => ({
+      section_name: section.name,
+      positive_local_styles: section.lines.length ? sectionStyles(section.type) : ["instrumental", "no vocals", ...sectionStyles(section.type)],
+      negative_local_styles: section.lines.length ? [] : ["vocals", "singing"],
+      duration_ms: section.durationMs,
+      lines: section.lines,
     })),
   };
 }
 
 function buildV2Plan({ song, lyrics, durationSeconds }: MusicRequest) {
-  const durations = sectionDurations(lyrics, durationSeconds);
   const base = styles(song);
   return {
-    chunks: lyrics.sections.map((section, i) => ({
-      text: [`[${sectionName(lyrics, i)}]`, ...sungLines(section.lines)].join("\n"),
-      duration_ms: durations[i]!,
-      positive_styles: i === 0 ? base : section.type === "chorus" ? ["big hook", "memorable melody"] : [],
-      negative_styles: i === 0 ? NEGATIVE_STYLES : [],
+    chunks: planSections(lyrics, durationSeconds).map((section, i) => ({
+      text: [`[${section.name}${section.lines.length ? "" : " (instrumental)"}]`, ...section.lines].join("\n"),
+      duration_ms: section.durationMs,
+      positive_styles: i === 0 ? [...base, "instrumental", "no vocals"] : section.lines.length ? sectionStyles(section.type) : ["instrumental", "no vocals", ...sectionStyles(section.type)],
+      negative_styles: i === 0 ? [...NEGATIVE_STYLES, "vocals", "singing"] : section.lines.length ? [] : ["vocals", "singing"],
       context_adherence: "high",
     })),
   };

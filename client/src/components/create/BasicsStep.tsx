@@ -37,7 +37,7 @@ export function BasicsStep({
           id="recipientName"
           value={recipientName}
           onChange={(e) => onChange({ recipientName: e.target.value })}
-          placeholder="Anjali"
+          placeholder="Jasmine"
           autoComplete="off"
           className="rounded-2xl px-5 py-4 text-lg"
         />

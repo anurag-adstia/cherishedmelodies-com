@@ -47,7 +47,7 @@ const FAQ = [
   },
   {
     q: "How long is a song?",
-    a: "Every song is between one and two minutes, never longer. Lyrics are planned to fit: a one-minute song gets a verse and a chorus, a two-minute song gets two verses, a pre-chorus, a bridge, and two choruses.",
+    a: "Around a minute and a half: between 1:20 and 1:35. Lyrics are kept to two verses and two choruses so the singer never has to rush, with an instrumental intro and outro around them.",
   },
   {
     q: "Which genres and voices can I choose?",
