@@ -6,7 +6,8 @@ WORKDIR /app
 
 COPY client/package.json client/package-lock.json client/
 COPY server/package.json server/package-lock.json server/
-RUN npm --prefix client ci && npm --prefix server ci
+# Hosts like Coolify inject NODE_ENV as a build arg; force dev dependencies so the build tools are always installed.
+RUN npm --prefix client ci --include=dev && npm --prefix server ci --include=dev
 
 COPY client client
 COPY server server
@@ -19,7 +20,7 @@ ENV NEXT_PUBLIC_API_URL="" \
     NEXT_PUBLIC_USE_MOCK_API=$NEXT_PUBLIC_USE_MOCK_API \
     NEXT_TELEMETRY_DISABLED=1
 
-RUN npm --prefix client run build && npm --prefix server run build
+RUN NODE_ENV=production npm --prefix client run build && npm --prefix server run build
 
 # ---- runtime: production dependencies and build output only ----
 FROM node:22-slim AS runtime
