@@ -1,6 +1,7 @@
 "use client";
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/$/, "");
+/** Empty by default: the API is served by the same app, so requests go to `/api/...` on the current origin. */
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");
 export const USE_MOCK_API = process.env.NEXT_PUBLIC_USE_MOCK_API === "true";
 /** While testing, lyrics approval starts generation directly and the checkout page is skipped. */
 export const REQUIRE_PAYMENT = process.env.NEXT_PUBLIC_REQUIRE_PAYMENT === "true";
@@ -57,7 +58,7 @@ export async function apiFetch<T>(path: string, { method = "GET", body, auth = t
     response = await fetch(`${API_URL}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body), signal });
   } catch (err) {
     if ((err as Error).name === "AbortError") throw err;
-    throw new ApiError(0, "NETWORK", `Could not reach the API at ${API_URL}. Is the server running?`);
+    throw new ApiError(0, "NETWORK", `Could not reach the API${API_URL ? ` at ${API_URL}` : ""}. Is the server running?`);
   }
 
   if (response.status === 204) return undefined as T;

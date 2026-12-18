@@ -28,11 +28,11 @@ Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
 ## Talking to the server
 
-The pages call `src/lib/api/` which, by default, talks to the Express server in `../server` (run it with `npm run dev` there; it listens on port 4000).
+The pages call `src/lib/api/` which, by default, talks to the Express server in `../server`. Normally the server also serves this app (run `npm run dev` from the repo root; site and API on port 4000), so API calls go to `/api/...` on the same origin.
 
 | Variable (`.env.local`) | Default | Meaning |
 |---|---|---|
-| `NEXT_PUBLIC_API_URL` | `http://localhost:4000` | Base URL of the API |
+| `NEXT_PUBLIC_API_URL` | empty (same origin) | Base URL of the API; set only when the API runs separately |
 | `NEXT_PUBLIC_USE_MOCK_API` | `false` | `true` runs the UI on browser-only mock data, no server needed |
 | `NEXT_PUBLIC_REQUIRE_PAYMENT` | `false` | `false` skips the checkout page: approving lyrics starts generation directly. Set `true` (and `REQUIRE_PAYMENT=true` on the server) to bring the payment step back |
 

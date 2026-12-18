@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    image: melodyfortwo
+    env_file: server/.env
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATA_FILE: /data/db.json
+      LOCAL_STORAGE_DIR: /data/storage
+      SERVE_CLIENT: "true"
+    ports:
+      - "4000:4000"
+    volumes:
+      - app-data:/data
+    restart: unless-stopped
+
+volumes:
+  app-data:

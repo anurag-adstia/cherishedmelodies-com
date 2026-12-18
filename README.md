@@ -13,22 +13,33 @@ music-generation/
 └── README.md
 ```
 
-To run the frontend:
+Client and server deploy as **one app**: the Express process serves the API under `/api` and hands every other request to Next.js (Next's custom-server mode), so the site and API share one port and one origin.
+
+Run it (no database needed; see `server/README.md` for the generate-a-song walkthrough):
 
 ```bash
-cd client
-npm install
-npm run dev
+npm run install:all                   # installs client/ and server/
+cp server/.env.example server/.env
+npm run dev                           # site + API on http://localhost:4000
 ```
 
-To run the API (no database needed; see `server/README.md` for the generate-a-song walkthrough):
+Deploy:
 
 ```bash
-cd server
-npm install
-cp .env.example .env
-npm run dev            # http://localhost:4000
+npm run install:all
+npm run build                         # next build (client) + tsc (server)
+npm start                             # NODE_ENV=production, one process on $PORT
 ```
+
+With Docker (one image, one container):
+
+```bash
+docker compose up --build             # uses server/.env, serves on http://localhost:4000
+```
+
+The image runs in production mode, so `server/.env` needs real music and payment providers (or `REQUIRE_PAYMENT=false`) and a public `API_PUBLIC_URL`. Records and audio live in the `app-data` volume at `/data`. On a host without Compose: `docker build -t melodyfortwo .` then `docker run -p 4000:4000 --env-file server/.env -e NODE_ENV=production -e DATA_FILE=/data/db.json -e LOCAL_STORAGE_DIR=/data/storage -v melodyfortwo-data:/data melodyfortwo`. `NEXT_PUBLIC_*` values are baked in at build time; change them with `--build-arg`.
+
+Set `SERVE_CLIENT=false` in `server/.env` to run the API alone (then run `client` with `npm run dev` and `NEXT_PUBLIC_API_URL=http://localhost:4000`).
 
 ## How it works
 

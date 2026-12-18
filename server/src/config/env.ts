@@ -13,6 +13,9 @@ const schema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   API_PUBLIC_URL: z.string().url().default("http://localhost:4000"),
   CLIENT_ORIGIN: csv,
+  // When true the Next.js client is served from this process too: one app, one port.
+  SERVE_CLIENT: bool("true"),
+  CLIENT_DIR: z.string().default("../client"),
   JWT_SECRET: z.string().min(16, "JWT_SECRET must be at least 16 characters"),
   JWT_EXPIRES_IN: z.string().default("30d"),
 

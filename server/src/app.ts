@@ -15,13 +15,17 @@ import { shareRouter } from "./modules/share/share.routes.js";
 import { generateRouter, songsRouter, userSongsRouter } from "./modules/songs/songs.routes.js";
 import { queueStats } from "./modules/generation/queue.js";
 import { db } from "./lib/store.js";
+import type { WebHandler } from "./web.js";
 
-export function createApp() {
+/** `web`, when given, serves every non-API route (the Next.js client). */
+export function createApp(web?: WebHandler) {
   const app = express();
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
 
-  app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
+  const apiHelmet = helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } });
+  app.use("/api", apiHelmet);
+  app.use("/health", apiHelmet);
   app.use(
     cors({
       origin: env.CLIENT_ORIGIN.length ? env.CLIENT_ORIGIN : true,
@@ -32,7 +36,7 @@ export function createApp() {
   app.use(
     pinoHttp({
       logger,
-      autoLogging: { ignore: (req) => req.url === "/health" },
+      autoLogging: { ignore: (req) => req.url === "/health" || !!req.url?.startsWith("/_next/") },
       serializers: { req: (req) => ({ method: req.method, url: req.url }), res: (res) => ({ statusCode: res.statusCode }) },
     }),
   );
@@ -57,7 +61,7 @@ export function createApp() {
   app.use("/api/webhooks", webhooksRouter);
   app.use("/api/files", filesRouter);
 
-  app.use(express.json({ limit: "200kb" }));
+  app.use("/api", express.json({ limit: "200kb" }));
 
   const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -82,9 +86,21 @@ export function createApp() {
   app.use("/api/share", shareRouter);
   app.use("/api/admin", adminRouter);
 
-  app.use((_req, res) => {
+  app.use("/api", (_req, res) => {
     res.status(404).json({ error: { code: "NOT_FOUND", message: "Route not found" } });
   });
+
+  if (web) {
+    // Next sets its own security headers and CSP; the API's strict helmet CSP would block its inline scripts.
+    app.use(helmet({ contentSecurityPolicy: false, crossOriginEmbedderPolicy: false }));
+    app.use((req, res, next) => {
+      web(req, res).catch(next);
+    });
+  } else {
+    app.use((_req, res) => {
+      res.status(404).json({ error: { code: "NOT_FOUND", message: "Route not found" } });
+    });
+  }
 
   app.use((err: unknown, req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof HttpError) {

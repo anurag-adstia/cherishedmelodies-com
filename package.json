@@ -1,0 +1,13 @@
+{
+  "name": "melodyfortwo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Melody for Two: Next.js site and Express API served as one app",
+  "scripts": {
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev": "npm --prefix server run dev",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "start": "cd server && NODE_ENV=production node dist/main.js",
+    "typecheck": "npm --prefix server run typecheck && cd client && npx tsc --noEmit"
+  }
+}

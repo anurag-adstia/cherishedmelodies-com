@@ -14,7 +14,7 @@ Every external service has a built-in `mock` driver so the full flow (lyrics, ge
 cd server
 npm install
 cp .env.example .env             # defaults work as-is
-npm run dev                      # API on http://localhost:4000
+npm run dev                      # site + API on http://localhost:4000
 ```
 
 Data is created on first run: `data/db.json` (users, songs, lyrics, jobs, payments) and `storage/` (audio). Delete both to start fresh.
@@ -70,7 +70,7 @@ Users whose email is listed in `ADMIN_EMAILS` get the `ADMIN` role when they reg
 
 | Script | What it does |
 |---|---|
-| `npm run dev` | API with reload |
+| `npm run dev` | Site + API with reload (server files only; Next hot-reloads the client itself). `SERVE_CLIENT=false` for API only |
 | `npm run build` / `npm start` | Compiled entrypoint |
 | `npm run typecheck` | `tsc --noEmit` |
 

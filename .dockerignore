@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/.next
+**/dist
+**/*.tsbuildinfo
+**/.env
+**/.env.*
+server/data
+server/storage
+**/.DS_Store
+**/npm-debug.log*
