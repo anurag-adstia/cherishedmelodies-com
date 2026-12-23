@@ -27,9 +27,10 @@ function senderNameFor(userId: string): string {
   return db.users.get(userId)?.name.split(/\s+/)[0] ?? "Me";
 }
 
-export function createSong(userId: string, input: SongFormInput): SongWithRelations {
+export function createSong(userId: string, input: SongFormInput, returnPath: string | null = null): SongWithRelations {
   const song = db.songs.insert({
     userId,
+    returnPath,
     title: null,
     status: "DRAFT",
     shareToken: null,

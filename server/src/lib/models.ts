@@ -45,6 +45,8 @@ export interface Song extends BaseRecord {
   duration: string;
   status: SongStatus;
   shareToken: string | null;
+  /** Funnel preview page the song was made from (e.g. /quiz/<code>/preview); used for the "ready" email link. */
+  returnPath?: string | null;
 }
 
 export interface SongLyrics extends BaseRecord {

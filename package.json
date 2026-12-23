@@ -1,8 +1,8 @@
 {
-  "name": "melodyfortwo",
+  "name": "cherishedmelodies",
   "version": "0.1.0",
   "private": true,
-  "description": "Melody for Two: Next.js site and Express API served as one app",
+  "description": "Cherished Melodies: song funnels (Next.js) and the song API (Express) served as one app",
   "scripts": {
     "install:all": "npm --prefix client install && npm --prefix server install",
     "dev": "npm --prefix server run dev",

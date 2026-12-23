@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { env } from "../../config/env.js";
 import { GenerationError } from "../../lib/errors.js";
 import { logger } from "../../lib/logger.js";
@@ -44,9 +45,9 @@ export async function processGeneration(jobId: string, attempt: number, maxAttem
     db.songs.update(song.id, { status: finalAttempt ? "FAILED" : "QUEUED" });
     if (finalAttempt && user) {
       void sendEmail({
-        to: user.email,
+        to: song.contactEmail || user.email,
         subject: `We hit a snag with your song for ${song.recipientName}`,
-        text: `Hi ${user.name},\n\nThe audio for "${song.title ?? "your song"}" could not be generated (${code}). You can retry for free from your dashboard.\n\nMelody for Two`,
+        text: `Hi ${user.name},\n\nThe audio for "${song.title ?? "your song"}" could not be generated (${code}). Reply to this email and we'll make it again for free.\n\nCherished Melodies`,
       });
     }
     throw new GenerationError(code, message, transient);
@@ -92,10 +93,18 @@ export async function processGeneration(jobId: string, attempt: number, maxAttem
 
     logger.info({ jobId, songId: song.id, provider: provider.name, bytes: stored.sizeBytes, key: stored.key }, "Song generated");
     if (user) {
+      // Funnel songs: a private link to the funnel's preview page that works on any device
+      // (the public share view, which never shows the personal story).
+      let where = "from your account";
+      if (song.returnPath) {
+        const shareToken = song.shareToken ?? randomBytes(18).toString("base64url");
+        if (!song.shareToken) db.songs.update(song.id, { shareToken });
+        where = `here: ${env.API_PUBLIC_URL}${song.returnPath}?share=${shareToken}`;
+      }
       void sendEmail({
-        to: user.email,
+        to: song.contactEmail || user.email,
         subject: `Your song for ${song.recipientName} is ready`,
-        text: `Hi ${user.name},\n\n"${song.title ?? "Your song"}" is ready to play and download from your Melody for Two dashboard.\n\nEnjoy,\nMelody for Two`,
+        text: `Hi ${user.name},\n\n"${song.title ?? "Your song"}" is ready. Listen and download it ${where}\n\nEnjoy,\nCherished Melodies`,
       });
     }
   } catch (error) {

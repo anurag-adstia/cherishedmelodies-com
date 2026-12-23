@@ -4,7 +4,7 @@ import { parseBody } from "../../lib/validate.js";
 import { notFound } from "../../lib/errors.js";
 import { db } from "../../lib/store.js";
 import { currentUser, requireAuth } from "./auth.middleware.js";
-import { login, publicUser, register } from "./auth.service.js";
+import { guest, login, publicUser, register } from "./auth.service.js";
 
 export const authRouter = Router();
 
@@ -26,6 +26,15 @@ authRouter.post("/register", async (req, res) => {
 
 authRouter.post("/login", async (req, res) => {
   res.json(await login(parseBody(LoginSchema, req.body)));
+});
+
+const GuestSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+});
+
+/** Funnel visitors: a private guest account, created on the song form's last step. */
+authRouter.post("/guest", async (req, res) => {
+  res.status(201).json(await guest(parseBody(GuestSchema, req.body)));
 });
 
 authRouter.get("/me", requireAuth, (req, res) => {

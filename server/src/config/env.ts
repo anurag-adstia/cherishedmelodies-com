@@ -46,7 +46,7 @@ const schema = z.object({
 
   EMAIL_DRIVER: z.enum(["log", "resend"]).default("log"),
   RESEND_API_KEY: z.string().optional(),
-  EMAIL_FROM: z.string().default("Melody for Two <hello@melodyfortwo.com>"),
+  EMAIL_FROM: z.string().default("Cherished Melodies <hello@cherishedmelodies.com>"),
 
   ADMIN_EMAILS: csv,
 });

@@ -14,8 +14,14 @@ import { createSong, deleteSong, downloadUrl, getOwnedSong, listSongs, setSharin
 export const songsRouter = Router();
 songsRouter.use(requireAuth);
 
+/** Only funnel preview paths are accepted, so the email link can never point off-site. */
+const ReturnPathSchema = z.object({
+  returnPath: z.string().regex(/^\/quiz\/[a-z0-9]{3,20}\/preview$/).optional(),
+});
+
 songsRouter.post("/", async (req, res) => {
-  const song = createSong(currentUser(req).id, parseBody(SongFormSchema, req.body));
+  const { returnPath } = parseBody(ReturnPathSchema, req.body);
+  const song = createSong(currentUser(req).id, parseBody(SongFormSchema, req.body), returnPath ?? null);
   res.status(201).json(await serializeSong(song));
 });
 

@@ -1,11 +1,11 @@
 {
-  "name": "melodyfortwo-server",
+  "name": "cherishedmelodies-server",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Melody for Two API and background worker",
+  "description": "Cherished Melodies API and background worker",
   "scripts": {
-    "dev": "tsx watch src/main.ts",
+    "dev": "tsx watch --exclude \"../client/**\" src/main.ts",
     "build": "tsc -p tsconfig.json",
     "start": "node dist/main.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"

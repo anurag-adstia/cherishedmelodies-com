@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import { randomBytes, randomUUID } from "node:crypto";
 import jwt from "jsonwebtoken";
 import { env } from "../../config/env.js";
 import { conflict, unauthorized } from "../../lib/errors.js";
@@ -53,5 +54,17 @@ export async function login(input: { email: string; password: string }) {
   const user = db.users.find((u) => u.email === input.email.toLowerCase());
   // Same error for unknown email and wrong password so emails cannot be enumerated.
   if (!user || !(await bcrypt.compare(input.password, user.passwordHash))) throw unauthorized("Incorrect email or password");
+  return { user: publicUser(user), token: signToken(user.id) };
+}
+
+/**
+ * Guest account for a funnel visitor: no password and no login screen.
+ * The visitor's real email is stored on each song (contactEmail), not here,
+ * so a guest can never collide with or take over a registered account.
+ */
+export async function guest(input: { name: string }) {
+  const email = `guest-${randomUUID()}@guest.invalid`;
+  const passwordHash = await bcrypt.hash(randomBytes(32).toString("base64url"), 10);
+  const user = db.users.insert({ email, name: input.name, passwordHash, role: "USER" });
   return { user: publicUser(user), token: signToken(user.id) };
 }

@@ -53,7 +53,7 @@ adminRouter.get("/orders", (req, res) => {
         id: p.id,
         songId: p.songId,
         customer: user?.name ?? "(deleted)",
-        customerEmail: user?.email ?? "",
+        customerEmail: song?.contactEmail || user?.email || "",
         recipient: song?.recipientName ?? "",
         occasion: song?.occasion ?? "",
         plan: p.planId,

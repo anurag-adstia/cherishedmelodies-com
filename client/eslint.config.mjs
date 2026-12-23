@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Section scripts copied from the reference site.
+    "public/js/**",
   ]),
 ]);
 

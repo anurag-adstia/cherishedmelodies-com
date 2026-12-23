@@ -28,7 +28,7 @@ async function main() {
         music: env.MUSIC_PROVIDER,
         requirePayment: env.REQUIRE_PAYMENT,
       },
-      web ? "Melody for Two listening (site + API)" : "Melody for Two API listening",
+      web ? "Cherished Melodies listening (site + API)" : "Cherished Melodies API listening",
     );
   });
 

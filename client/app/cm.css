@@ -1,0 +1,422 @@
+/* Cherished Melodies additions: logo, media placeholders, discount popup. */
+
+@font-face {
+  font-family: "Great Vibes";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/great-vibes.woff2") format("woff2");
+}
+
+/* Page HTML wrapper takes no box, so sections sit in the body grid as on the reference. */
+.cm-page,
+.funnel-root {
+  display: contents;
+}
+
+/* ---------- logo (header + popup) ---------- */
+.cm-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+  color: #1c1917 !important;
+}
+
+#str-simple-header-sections--30352216392054__str-simple-header .cm-logo .cm-logo-text,
+#cm-popup .cm-logo .cm-logo-text {
+  font-family: "Great Vibes", cursive !important;
+  font-weight: 400 !important;
+  font-size: 30px !important;
+  letter-spacing: 0 !important;
+  color: #1c1917 !important;
+  padding: 6px 0 !important;
+}
+
+.cm-logo .cm-logo-mark {
+  width: 40px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+  margin-top: 4px !important;
+}
+
+@media screen and (max-width: 480px) {
+  #str-simple-header-sections--30352216392054__str-simple-header .cm-logo .cm-logo-text {
+    font-size: 25px !important;
+  }
+  .cm-logo .cm-logo-mark {
+    width: 30px !important;
+    height: 12px !important;
+  }
+}
+
+/* ---------- placeholders for media the client still has to supply ---------- */
+.cm-ph {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  padding: 1rem !important;
+  text-align: center !important;
+  background: linear-gradient(160deg, #fff1f2, #fffbeb) !important;
+  color: #be123c !important;
+}
+
+.cm-ph .cm-ph-icon {
+  font-size: 2rem !important;
+  line-height: 1 !important;
+}
+
+.cm-ph .cm-ph-text {
+  font-family: var(--font-heading-family) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.3 !important;
+}
+
+/* ---------- "Before You Go!" popup (sizes measured from the reference) ---------- */
+html.cm-popup-open {
+  overflow: hidden;
+}
+
+.cm-popup[hidden] {
+  display: none !important;
+}
+
+.cm-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  letter-spacing: normal;
+}
+
+.cm-popup-backdrop {
+  display: block !important; /* theme hides empty divs */
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.6);
+}
+
+.cm-popup-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 780px;
+  height: 522px;
+  display: flex;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.cm-popup-close {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  outline: 2px solid #3b6ea8;
+  background: rgba(55, 55, 55, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cm-popup-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cm-popup-media {
+  position: relative;
+  width: 390px;
+  height: 100%;
+  flex-shrink: 0;
+  background: #f5f5f4;
+}
+
+.cm-popup-media img,
+.cm-popup-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cm-popup-media .cm-ph .cm-ph-text {
+  font-size: 16px !important;
+}
+
+.cm-popup-panel {
+  flex: 1;
+  padding: 30px 26px 0;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.cm-popup-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cm-popup-step[hidden] {
+  display: none;
+}
+
+.cm-popup-logo {
+  height: 63px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#cm-popup .cm-logo .cm-logo-text {
+  font-size: 24px !important;
+}
+
+.cm-popup-title,
+.cm-popup-off,
+.cm-popup-first {
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  color: #f4415f;
+  display: block;
+}
+
+.cm-popup-title {
+  font-size: 32px;
+  line-height: 45px;
+  margin-top: 1px;
+}
+
+.cm-popup-sign {
+  font-size: 16px;
+  line-height: 18px;
+  color: #000;
+  margin-top: 12px;
+}
+
+.cm-popup-off {
+  font-size: 42px;
+  line-height: 42px;
+  margin-top: 23px;
+}
+
+.cm-popup-first {
+  font-size: 28px;
+  line-height: 28px;
+  margin-top: 2px;
+}
+
+.cm-popup-timer {
+  margin-top: 8px;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+}
+
+.cm-popup-digits {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  color: #555;
+}
+
+.cm-popup-units {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #696969;
+  margin-top: 2px;
+}
+
+.cm-popup-form {
+  width: 338px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cm-popup-form input {
+  width: 338px;
+  height: 48px;
+  border: 1px solid #606a72;
+  border-radius: 24px;
+  padding: 0 16px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: #000;
+  background: #fff;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.cm-popup-form input:focus {
+  border-color: #f4415f;
+}
+
+.cm-popup-error {
+  margin: 4px 0 0;
+  align-self: flex-start;
+  padding-left: 16px;
+  font-size: 12px;
+  color: #d8000c;
+}
+
+.cm-popup-error[hidden] {
+  display: none;
+}
+
+.cm-popup-claim {
+  width: 330px;
+  height: 52px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 26px;
+  background: #f4415f;
+  color: #fff;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.cm-popup-claim:hover {
+  opacity: 0.92;
+}
+
+.cm-popup-no {
+  margin-top: 10px;
+  width: 338px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  font-family: Poppins, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #000;
+  cursor: pointer;
+}
+
+.cm-popup-step[data-cm-popup-step="done"] {
+  padding-top: 90px;
+}
+
+.cm-popup-step[data-cm-popup-step="done"] .cm-popup-sign {
+  margin-bottom: 30px;
+}
+
+/* ---------- simple text pages (policies, preview) ---------- */
+.cm-text-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 1.5rem 64px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1c1917;
+}
+
+.cm-text-page h1 {
+  font-family: var(--font-heading-family);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.cm-text-page p {
+  color: #57534e;
+  line-height: 1.6;
+}
+
+.cm-text-page .cm-text-cta {
+  display: inline-flex;
+  margin-top: 16px;
+  background: #f43f5e;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* ---------- song preview (/quiz/<code>/preview) ---------- */
+.cm-preview { text-align: center; }
+.cm-preview .cm-preview-muted { color: #78716c; }
+.cm-preview-audio { width: 100%; margin: 20px 0 4px; }
+.cm-preview-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.cm-text-page .cm-preview-secondary { background: #fff; color: #f43f5e; box-shadow: inset 0 0 0 2px #f43f5e; }
+.cm-text-page .cm-text-cta:disabled { opacity: .6; cursor: default; }
+.cm-preview .cm-preview-notice { font-size: 14px; word-break: break-all; color: #15803d; }
+.cm-preview .cm-preview-error { color: #b91c1c; }
+.cm-preview-stages { list-style: none; padding: 0; margin: 28px auto; max-width: 340px; text-align: left; }
+.cm-preview-stages li { position: relative; padding: 10px 0 10px 36px; color: #a8a29e; font-weight: 600; }
+.cm-preview-stages li::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 20px; height: 20px; margin-top: -10px;
+  border-radius: 50%; border: 2px solid #e7e5e4; box-sizing: border-box;
+}
+.cm-preview-stages li.is-done { color: #57534e; }
+.cm-preview-stages li.is-done::before { background: #f43f5e; border-color: #f43f5e; }
+.cm-preview-stages li.is-active { color: #1c1917; }
+.cm-preview-stages li.is-active::before { border-color: #f43f5e; border-top-color: transparent; animation: cm-spin .9s linear infinite; }
+@keyframes cm-spin { to { transform: rotate(360deg); } }
+.cm-preview-lyrics-wrap { margin: 32px auto 8px; max-width: 520px; text-align: left; background: #fafaf9; border-radius: 16px; padding: 16px 20px; }
+.cm-preview-lyrics-wrap summary { cursor: pointer; font-weight: 700; }
+.cm-preview-lyrics-section { margin-top: 16px; }
+.cm-preview-lyrics-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #f43f5e; }
+.cm-text-page .cm-preview-lyrics-section p { margin: 2px 0; color: #292524; }
+
+/* ---------- occasion cards (in place of reviews, same card design) ---------- */
+#social-proof .cm-occasion-emoji,
+#reviews .cm-occasion-emoji {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  background: #fff1f2 !important;
+}
+
+#social-proof .cm-occasion-link,
+#reviews .cm-occasion-link {
+  display: inline-block !important;
+  color: var(--str-accent) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+  margin-top: 2px !important;
+}
+
+#social-proof .cm-occasion-link:hover,
+#reviews .cm-occasion-link:hover {
+  text-decoration: underline !important;
+}
