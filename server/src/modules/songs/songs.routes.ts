@@ -16,7 +16,7 @@ songsRouter.use(requireAuth);
 
 /** Only funnel preview paths are accepted, so the email link can never point off-site. */
 const ReturnPathSchema = z.object({
-  returnPath: z.string().regex(/^\/quiz\/[a-z0-9]{3,20}\/preview$/).optional(),
+  returnPath: z.string().regex(/^\/cherished-musical-memories\/[a-z0-9]{3,20}\/preview$/).optional(),
 });
 
 songsRouter.post("/", async (req, res) => {

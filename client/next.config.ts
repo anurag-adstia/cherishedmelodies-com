@@ -4,8 +4,10 @@ const nextConfig: NextConfig = {
   // Old single-funnel paths go to funnel A (see app/lib/funnels.ts).
   async redirects() {
     return [
-      { source: "/products/personalized-song", destination: "/quiz/0560zbddh", permanent: false },
-      { source: "/pages/preview", destination: "/quiz/0560zbddh/preview", permanent: false },
+      { source: "/products/personalized-song", destination: "/cherished-musical-memories/0560zbddh", permanent: false },
+      { source: "/pages/preview", destination: "/cherished-musical-memories/0560zbddh/preview", permanent: false },
+      // The song form used to live at /quiz; old links and emails keep working.
+      { source: "/quiz/:path*", destination: "/cherished-musical-memories/:path*", permanent: true },
     ];
   },
 };

@@ -5,15 +5,16 @@
  *   -> POST /api/songs (the answers, plus this funnel's preview path for the email link)
  *   -> POST /api/songs/:id/lyrics (first lyric version) -> review step.
  * "Fix this" -> POST /api/songs/:id/lyrics { note } (a new version, up to CM_MAX_VERSIONS).
- * "Looks good" -> POST /api/songs/:id/generate -> /quiz/<code>/preview?song=<id>.
+ * "Looks good" -> POST /api/songs/:id/generate -> /cherished-musical-memories/<code>/preview?songOrderId=<id>.
  */
 var CM_FUNNEL = (function () {
-  var m = window.location.pathname.match(/^\/quiz\/([a-z0-9]+)/);
+  var CM_QUIZ_SLUG = 'cherished-musical-memories'; // same as QUIZ_SLUG in app/lib/funnels.ts
+  var m = window.location.pathname.match(new RegExp('^/' + CM_QUIZ_SLUG + '/([a-z0-9]+)'));
   var code = m ? m[1] : '';
   return {
     code: code,
     lander: code ? '/landers/' + code : '/',
-    preview: code ? '/quiz/' + code + '/preview' : '',
+    preview: code ? '/' + CM_QUIZ_SLUG + '/' + code + '/preview' : '',
   };
 })();
 var CM_MAX_VERSIONS = 4; // server MAX_LYRIC_VERSIONS

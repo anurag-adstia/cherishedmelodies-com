@@ -365,7 +365,7 @@ html.cm-popup-open {
   cursor: pointer;
 }
 
-/* ---------- song preview (/quiz/<code>/preview) ---------- */
+/* ---------- song preview (/cherished-musical-memories/<code>/preview) ---------- */
 .cm-preview { text-align: center; }
 .cm-preview .cm-preview-muted { color: #78716c; }
 .cm-preview-audio { width: 100%; margin: 20px 0 4px; }

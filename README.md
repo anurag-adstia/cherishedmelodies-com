@@ -8,22 +8,22 @@ Three identical copies of the songtoremember.co funnel. Each has its own code:
 
 | Funnel | Landing page | Song form | Song preview + offer | Bought song |
 | --- | --- | --- | --- | --- |
-| A (also `/`) | `/landers/0560zbddh` | `/quiz/0560zbddh` | `/quiz/0560zbddh/preview` | `/quiz/0560zbddh/song` |
-| B | `/landers/8546ejxtv` | `/quiz/8546ejxtv` | `/quiz/8546ejxtv/preview` | `/quiz/8546ejxtv/song` |
-| C | `/landers/5048xkhyy` | `/quiz/5048xkhyy` | `/quiz/5048xkhyy/preview` | `/quiz/5048xkhyy/song` |
+| A (also `/`) | `/landers/0560zbddh` | `/cherished-musical-memories/0560zbddh` | `/cherished-musical-memories/0560zbddh/preview` | `/cherished-musical-memories/0560zbddh/song` |
+| B | `/landers/8546ejxtv` | `/cherished-musical-memories/8546ejxtv` | `/cherished-musical-memories/8546ejxtv/preview` | `/cherished-musical-memories/8546ejxtv/song` |
+| C | `/landers/5048xkhyy` | `/cherished-musical-memories/5048xkhyy` | `/cherished-musical-memories/5048xkhyy/preview` | `/cherished-musical-memories/5048xkhyy/song` |
 
 Codes live in `client/app/lib/funnels.ts`. Every link on a funnel's pages stays inside that funnel. The old paths `/products/personalized-song` and `/pages/preview` redirect to funnel A.
 
 ## How a song is made and sold
 
 1. **Popup** ("Before you go", 10% off): `POST /api/subscribe` saves the email and emails the code. Checkout applies 10% when the song's email matches (their site uses Klaviyo for this).
-2. **Form** (`client/public/js/song-form.js`): guest session, then song, then lyrics (`/api/auth/guest`, `/api/songs`, `/api/songs/:id/lyrics`). The review step has "Fix this", and "Looks good" starts the song (`/api/songs/:id/generate`) and opens `/quiz/<code>/preview?songOrderId=<id>`.
+2. **Form** (`client/public/js/song-form.js`): guest session, then song, then lyrics (`/api/auth/guest`, `/api/songs`, `/api/songs/:id/lyrics`). The review step has "Fix this", and "Looks good" starts the song (`/api/songs/:id/generate`) and opens `/cherished-musical-memories/<code>/preview?songOrderId=<id>`.
 3. **Preview page**: their section markup and script, copied as-is (`client/content/preview.html`, `client/public/js/preview.js`). It calls:
    - `GET /api/preview/status`: progress, then a preview clip (first `PREVIEW_SECONDS`, default 90).
    - `POST /api/preview/fix` and `/api/preview/undo-fix`: one free change, with switching between versions.
    - `POST /api/checkout/create`: delivery speed ($98 Christmas 30-minute / $69 1-day / $39 72-hour), lyrics PDF +$9, second version +$19. Prices are computed on the server and must match the page.
 4. **Payment**: `CHECKOUT_PROVIDER=mock` is a free test checkout that marks the order paid. `stripe` uses Stripe Checkout; the buyer returns to `/api/checkout/return`, and the webhook is `/api/webhooks/stripe`.
-5. **Delivered at once after payment**: the delivery email links to `/quiz/<code>/song`, which has the full song, download, lyrics, the printable lyrics PDF, and the second version (made after payment).
+5. **Delivered at once after payment**: the delivery email links to `/cherished-musical-memories/<code>/song`, which has the full song, download, lyrics, the printable lyrics PDF, and the second version (made after payment).
 
 Before payment, the full audio is never served (song API, download and share are locked). Only the preview clip plays.
 

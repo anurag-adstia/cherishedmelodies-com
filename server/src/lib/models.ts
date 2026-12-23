@@ -45,7 +45,7 @@ export interface Song extends BaseRecord {
   duration: string;
   status: SongStatus;
   shareToken: string | null;
-  /** Funnel preview page the song was made from (e.g. /quiz/<code>/preview); used for the "ready" email link. */
+  /** Funnel preview page the song was made from (e.g. /cherished-musical-memories/<code>/preview); used for the "ready" email link. */
   returnPath?: string | null;
   /** Funnel preview page state: which audio is shown, the one free fix, and the order. */
   funnel?: FunnelState;

@@ -9,7 +9,7 @@ interface VoluumScriptProps {
 
 export function VoluumScript({ url }: VoluumScriptProps) {
   const landingSlugs = ['/', '/landers/*'];
-  const offerSlugs = ['/quiz/*'];
+  const offerSlugs = ['/cherished-musical-memories/*'];
   const pathname = usePathname();
 
   useEffect(() => {

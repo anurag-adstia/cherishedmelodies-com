@@ -3,8 +3,9 @@
  * slug (same style as the other Adstia sites), so traffic can be split and
  * tracked per funnel:
  *   /landers/<code>        landing page
- *   /quiz/<code>           7-step song form (lyrics written by the song API)
- *   /quiz/<code>/preview   song progress + player (also the email link)
+ *   /cherished-musical-memories/<code>           7-step song form (lyrics written by the song API)
+ *   /cherished-musical-memories/<code>/preview   song preview, free change, offer + checkout
+ *   /cherished-musical-memories/<code>/song      the bought song (delivery email link)
  * `/` shows funnel A's landing page.
  */
 export const FUNNELS = [
@@ -24,5 +25,8 @@ export function funnelByCode(code: string): Funnel | undefined {
 export const funnelParams = () => FUNNELS.map((f) => ({ code: f.code }));
 
 export const landerPath = (f: Funnel) => `/landers/${f.code}`;
-export const quizPath = (f: Funnel) => `/quiz/${f.code}`;
-export const previewPath = (f: Funnel) => `/quiz/${f.code}/preview`;
+/** URL slug of the song form (was /quiz). Also in public/js/song-form.js, server songs.routes.ts and next.config.ts. */
+export const QUIZ_SLUG = "cherished-musical-memories";
+
+export const quizPath = (f: Funnel) => `/${QUIZ_SLUG}/${f.code}`;
+export const previewPath = (f: Funnel) => `/${QUIZ_SLUG}/${f.code}/preview`;

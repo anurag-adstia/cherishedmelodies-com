@@ -98,7 +98,7 @@ subscribeRouter.post("/", async (req, res) => {
   res.json(await subscribe(email, source));
 });
 
-/** The bought song, for /quiz/<code>/song. */
+/** The bought song, for /cherished-musical-memories/<code>/song. */
 export const orderRouter = Router();
 orderRouter.get("/:id", async (req, res) => {
   res.set("Cache-Control", "no-store").json(await orderView(orderIdOf(req.params.id)));
