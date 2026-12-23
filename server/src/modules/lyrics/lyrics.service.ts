@@ -13,13 +13,13 @@ function assertNotBusy(song: SongWithRelations) {
   if (song.status === "QUEUED" || song.status === "GENERATING") throw conflict("Lyrics are locked while audio is being generated");
 }
 
-export async function generateLyrics(userId: string, songId: string, note?: string): Promise<SongLyrics> {
+export async function generateLyrics(userId: string, songId: string, note?: string, opts: { ignoreLimit?: boolean } = {}): Promise<SongLyrics> {
   const song = getOwnedSong(userId, songId);
   assertNotBusy(song);
 
   const paidPlan = song.payments.find((p) => p.status === "PAID")?.planId as PlanId | undefined;
   const unlimited = paidPlan ? PLANS[paidPlan].unlimitedRevisions : false;
-  if (!unlimited && song.lyrics.length >= env.MAX_LYRIC_VERSIONS) {
+  if (!unlimited && !opts.ignoreLimit && song.lyrics.length >= env.MAX_LYRIC_VERSIONS) {
     throw unprocessable(`You have reached the limit of ${env.MAX_LYRIC_VERSIONS} lyric versions for this song. Edit a version directly, or upgrade to Premium for unlimited rewrites.`);
   }
 

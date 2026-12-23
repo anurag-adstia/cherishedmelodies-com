@@ -47,6 +47,36 @@ export interface Song extends BaseRecord {
   shareToken: string | null;
   /** Funnel preview page the song was made from (e.g. /quiz/<code>/preview); used for the "ready" email link. */
   returnPath?: string | null;
+  /** Funnel preview page state: which audio is shown, the one free fix, and the order. */
+  funnel?: FunnelState;
+}
+
+export type DeliveryTier = "christmas30" | "rush" | "standard";
+
+export interface FunnelOrder {
+  status: "AWAITING_CHECKOUT" | "PAID" | "DELIVERED";
+  deliveryTier: DeliveryTier;
+  includeLyricsPdf: boolean;
+  includeSecondVersion: boolean;
+  amountCents: number;
+  discountPercent: number;
+  provider: string;
+  checkoutId: string | null;
+  paidAt: string | null;
+  deliveredAt: string | null;
+}
+
+export interface FunnelState {
+  /** The audio the preview plays; null means the latest. */
+  activeAudioId?: string | null;
+  fix?: { status: "pending" | "done" | "failed"; previousAudioId: string | null; error: string | null; jobStarted?: boolean };
+  order?: FunnelOrder;
+}
+
+/** Email from the "Before you go" popup; gets the 10% discount at checkout. */
+export interface Subscriber extends BaseRecord {
+  email: string;
+  source: string;
 }
 
 export interface SongLyrics extends BaseRecord {

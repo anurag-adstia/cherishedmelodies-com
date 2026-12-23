@@ -391,6 +391,20 @@ html.cm-popup-open {
 .cm-preview-lyrics-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #f43f5e; }
 .cm-text-page .cm-preview-lyrics-section p { margin: 2px 0; color: #292524; }
 
+.cm-preview .cm-preview-thanks { color: #15803d; font-weight: 700; }
+.cm-song-version { margin-top: 12px; }
+.cm-preview .cm-song-version-label { font-weight: 700; color: #1c1917; margin: 16px 0 0; }
+
+/* Lyrics PDF: the song page prints as a lyrics sheet only. */
+@media print {
+  body * { visibility: hidden; }
+  .cm-preview, .cm-preview * { visibility: visible; }
+  .cm-preview { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  .cm-no-print, .cm-no-print * { display: none !important; }
+  .cm-preview-lyrics-wrap { background: none; max-width: none; }
+  .cm-preview-lyrics-wrap summary { display: none; }
+}
+
 /* ---------- occasion cards (in place of reviews, same card design) ---------- */
 #social-proof .cm-occasion-emoji,
 #reviews .cm-occasion-emoji {

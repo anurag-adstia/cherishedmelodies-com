@@ -12,6 +12,7 @@ import { authRouter } from "./modules/auth/auth.routes.js";
 import { filesRouter } from "./modules/files/files.routes.js";
 import { webhooksRouter } from "./modules/payments/webhooks.routes.js";
 import { shareRouter } from "./modules/share/share.routes.js";
+import { checkoutRouter, orderRouter, previewRouter, stripeWebhookRouter, subscribeRouter } from "./modules/funnel/funnel.routes.js";
 import { generateRouter, songsRouter, userSongsRouter } from "./modules/songs/songs.routes.js";
 import { queueStats } from "./modules/generation/queue.js";
 import { db } from "./lib/store.js";
@@ -58,6 +59,7 @@ export function createApp(web?: WebHandler) {
   });
 
   // Raw-body routes go before the JSON parser.
+  app.use("/api/webhooks/stripe", stripeWebhookRouter);
   app.use("/api/webhooks", webhooksRouter);
   app.use("/api/files", filesRouter);
 
@@ -84,6 +86,11 @@ export function createApp(web?: WebHandler) {
   app.use("/api/songs", songsRouter);
   app.use("/api/users", userSongsRouter);
   app.use("/api/share", shareRouter);
+  // Funnel: song preview page, checkout, popup sign-up, bought song.
+  app.use("/api/preview", previewRouter);
+  app.use("/api/checkout", checkoutRouter);
+  app.use("/api/subscribe", subscribeRouter);
+  app.use("/api/order", orderRouter);
   app.use("/api/admin", adminRouter);
 
   app.use("/api", (_req, res) => {

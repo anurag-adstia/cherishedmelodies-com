@@ -4,7 +4,7 @@ import { rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { env } from "../config/env.js";
 import { logger } from "./logger.js";
-import type { BaseRecord, GenerationJob, Payment, Song, SongAsset, SongLyrics, SongWithRelations, User, WebhookEvent } from "./models.js";
+import type { BaseRecord, GenerationJob, Payment, Song, SongAsset, SongLyrics, SongWithRelations, Subscriber, User, WebhookEvent } from "./models.js";
 
 /**
  * A tiny JSON-file database for the prototype phase.
@@ -25,9 +25,10 @@ interface DbShape {
   assets: SongAsset[];
   payments: Payment[];
   webhookEvents: WebhookEvent[];
+  subscribers: Subscriber[];
 }
 
-const EMPTY: DbShape = { users: [], songs: [], lyrics: [], jobs: [], assets: [], payments: [], webhookEvents: [] };
+const EMPTY: DbShape = { users: [], songs: [], lyrics: [], jobs: [], assets: [], payments: [], webhookEvents: [], subscribers: [] };
 
 type NewRecord<T extends BaseRecord> = Omit<T, keyof BaseRecord> & Partial<BaseRecord>;
 type Patch<T> = Partial<Omit<T, "id" | "createdAt">> | ((current: T) => Partial<Omit<T, "id" | "createdAt">>);
@@ -84,7 +85,7 @@ class JsonStore {
   }
 
   collection<K extends keyof DbShape>(name: K): Collection<DbShape[K][number]> {
-    return new Collection<DbShape[K][number]>(() => this.data[name] as DbShape[K][number][], () => this.persistSoon());
+    return new Collection<DbShape[K][number]>(() => (this.data[name] ??= [] as never) as DbShape[K][number][], () => this.persistSoon());
   }
 }
 
@@ -207,6 +208,7 @@ export const db = {
   assets: store.collection("assets"),
   payments: store.collection("payments"),
   webhookEvents: store.collection("webhookEvents"),
+  subscribers: store.collection("subscribers"),
   flush: () => store.flush(),
   file: path.resolve(env.DATA_FILE),
 };

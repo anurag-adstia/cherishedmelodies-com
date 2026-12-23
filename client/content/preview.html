@@ -1,0 +1,3200 @@
+<div id="shopify-section-template--30352217506166__hide-header-footer" class="shopify-section"><style>
+  
+    .section-header {
+      display: none !important;
+    }
+    /* 2026-09-05: real bug fix - the homepage redesign replaced the
+       built-in `header` section (class .section-header, hidden above)
+       with the custom str-simple-header section sitewide, which has no
+       such class - its root is `#str-simple-header-template--30352217506166__hide-header-footer`.
+       That silently broke this hide-header-footer section everywhere it's
+       used (this preview page included), since the rule above stopped
+       matching anything. Attribute-selector on the id prefix so this
+       still works regardless of which section.id str-simple-header has
+       on a given page - this file has no reference to that other
+       section's instance to match it more specifically. */
+    [id^="str-simple-header-"] {
+      display: none !important;
+    }
+  
+  
+    .shopify-section-group-header-group.announcement-bar-section,
+    .shopify-section-group-header-group.horizontal-ticker-section {
+      display: none !important;
+    }
+  
+  
+</style>
+
+
+</div>
+<div id="shopify-section-template--30352217506166__waiting-preview" class="shopify-section section"><style data-shopify="">/* Font changed to Poppins throughout this section on 2026-08-11, using
+     var(--font-heading-family) since the theme's "Header font" setting is
+     already set to Poppins (config/settings_data.json type_header_font =
+     poppins_n7), so no new font loading was needed.
+     TO REVERT: this rule's font-family back to
+       -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif
+     and every other font-family in this file (search "Georgia") back to
+       Georgia, "Times New Roman", serif
+     (just delete the "var(--font-heading-family), " prefix from each). */
+  #SongWaitingPreview-template--30352217506166__waiting-preview *,
+  #SongWaitingPreview-template--30352217506166__waiting-preview *::before,
+  #SongWaitingPreview-template--30352217506166__waiting-preview *::after {
+    box-sizing: border-box !important;
+    font-family: var(--font-heading-family), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview {
+    /* Was a pink-to-cream gradient (#fff1f2 -> #fff7ed -> #fffbeb).
+       TO REVERT: background: linear-gradient(to bottom, #fff1f2, #fff7ed, #fffbeb) !important; */
+    background: #ffffff !important;
+    padding: var(--swp-section-spacing) 1.5rem !important;
+    color: var(--swp-text-color) !important;
+    margin: 0 !important;
+    position: relative !important;
+  }
+
+  /* Independent policy-links / payment-badge visibility for this page
+     (reaching outside the wrapper to the shared footer is safe - this
+     section is only ever placed on this one page). The "html body" prefix
+     on the policy-links selector isn't decoration: footer.liquid has its
+     own equal-specificity "!important" rule for that same class, rendered
+     later in the page, so without the extra specificity this rule loses
+     the tie and silently does nothing. The real policy row is a generic
+     "link_list" footer block pointing at a "footer" menu, not the native
+     (unused) shop.policies loop - see footer.liquid's own comment. */html body .footer .footer-block__details-content-1c647602-cc00-4009-a058-976435c8ee9e {
+      display: none !important;
+    }.footer__payment {
+      display: none !important;
+    }#SongWaitingPreview-template--30352217506166__waiting-preview .swp-page-announcement {
+    /* This page's own announcement bar, independent of the sitewide one
+       (which should be turned off on this page via hide-header-footer's
+       hide_announcements setting when this is enabled, to avoid showing
+       both) - has fully separate enable/text/background/text-color
+       settings for the waiting vs. preview states, applied via inline
+       styles from the setState() JS below since a plain CSS variable set
+       once at page load can't hold two different values that need to
+       swap live as the state changes. */
+    text-align: center !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    font-weight: 600 !important;
+    padding: 0.625rem 1.5rem !important;
+    margin: calc(-1 * var(--swp-section-spacing)) calc(-1.5rem) var(--swp-section-spacing) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-footer-gradient {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-container {
+    max-width: var(--swp-form-max-width) !important;
+    margin: 0 auto !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-header {
+    text-align: center !important;
+    margin-bottom: 2.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-header .swp-icon {
+    font-size: 3rem !important;
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-header h1 {
+    margin-top: 0.75rem !important;
+    margin-bottom: 0 !important;
+    font-size: var(--swp-heading-font-size) !important;
+    font-weight: 800 !important;
+    color: var(--swp-text-color) !important;
+    line-height: 1.2 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-header p {
+    margin-top: 0.5rem !important;
+    margin-bottom: 0 !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: 1.125rem !important;
+    line-height: 1.5 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-card {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border-radius: 1.5rem !important;
+    padding: var(--swp-card-padding) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    outline: 1px solid #ffe4e6 !important;
+    border: none !important;
+    text-align: center !important;
+  }
+
+  @media (max-width: 540px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-card {
+      padding: 1.75rem !important;
+    }
+
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-approve-btn {
+      padding: calc(1.35rem * var(--swp-cta-button-size-mobile)) calc(3rem * var(--swp-cta-button-size-mobile)) !important;
+      font-size: calc(1.65rem * var(--swp-cta-button-size-mobile)) !important;
+    }
+  }
+
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-state {
+    display: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-state.active {
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-state-heading {
+    font-size: calc(var(--swp-heading-font-size) * 0.7) !important;
+    font-weight: 800 !important;
+    color: var(--swp-text-color) !important;
+    margin: 0 0 calc(1rem * var(--swp-heading-spacing)) !important;
+    line-height: 1.3 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-body-text {
+    font-size: var(--swp-body-text-size) !important;
+    color: var(--swp-muted-text-color) !important;
+    line-height: 1.5 !important;
+    margin: 0 0 1.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-spinner {
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 auto 1.5rem !important;
+    border: 4px solid #ffe4e6 !important;
+    border-top-color: var(--swp-button-color) !important;
+    border-radius: 50% !important;
+    animation: swp-spin 0.8s linear infinite !important;
+  }
+
+  @keyframes swp-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-loading-state {
+    text-align: center !important;
+    padding: 48px 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-song-title {
+    font-size: calc(var(--swp-body-text-size) + 2px) !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    margin: 0 0 0.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-progress-track {
+    width: 100% !important;
+    height: 0.5rem !important;
+    background: #f1e4e0 !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    margin: 0 0 1rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-progress-fill {
+    /* The theme's base.css has a global `div:empty{display:none}` rule
+       (for hiding stray empty elements elsewhere in the theme), this div
+       never gets any text/child content, JS only ever sets its width via
+       the style attribute, so it matches :empty and stays display:none
+       forever unless overridden here. This was the actual reason the bar
+       never visibly filled, width/color were already correct. */
+    display: block !important;
+    height: 100% !important;
+    background: var(--swp-button-color) !important;
+    border-radius: 9999px !important;
+    transition: width 0.4s ease !important;
+    width: 0%;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-countdown {
+    margin-bottom: 0 !important;
+    font-weight: 600 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview audio {
+    width: 100% !important;
+    margin: 0 0 1.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-error-box {
+    border-radius: 1rem !important;
+    background: #fff1f2 !important;
+    padding: 1rem 1.25rem !important;
+    text-align: center !important;
+    /* 2026-10-03: raised from 0.875rem per explicit request - too easy to
+       miss at the old size for a message that actually blocks checkout. */
+    font-size: 1.35rem !important;
+    font-weight: 700 !important;
+    color: #e11d48 !important;
+    outline: 1px solid #fecdd3 !important;
+    border: none !important;
+    display: none !important;
+    margin: 0 0 1.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-error-box.visible {
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-approve-btn {
+    border: none !important;
+    border-radius: 9999px !important;
+    background: var(--swp-button-color) !important;
+    color: var(--swp-button-text-color) !important;
+    /* A single "size" percentage scales padding + text together, same
+       proven pattern already used for the guarantee card above (see
+       --swp-guarantee-card-size) - at the 100% default this is
+       mathematically identical to the original fixed 1.35rem/3rem/1.65rem
+       values, no unit-conversion guessing involved. */
+    padding: calc(1.35rem * var(--swp-cta-button-size-desktop)) calc(3rem * var(--swp-cta-button-size-desktop)) !important;
+    font-size: calc(1.65rem * var(--swp-cta-button-size-desktop)) !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 14px #fecdd3 !important;
+    transition: filter 0.15s, box-shadow 0.15s !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    line-height: 1.5 !important;
+  }
+
+  /* The ambient [data-swp-state="preview"] rule below sets text-align:left
+     so the surrounding copy reads naturally left-aligned; the main CTA is a
+     button (inline-block), so it inherits that and sits left instead of
+     stretching to match the width of everything else on the page (tier
+     cards, addon boxes, etc). Force it full-width instead, matching the
+     sticky-bar copy of this same button, which was already full-width. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview [data-swp-state="preview"] .swp-approve-btn:not(.swp-approve-btn-sticky) {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-approve-btn:hover:not(:disabled) {
+    filter: brightness(0.9) !important;
+    box-shadow: 0 4px 14px #fda4af !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-approve-btn:disabled {
+    filter: brightness(1) opacity(0.5) !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-link {
+    color: var(--swp-button-color) !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+  }
+
+  /* The generic "🎵 Your Song" header only makes sense for the non-waiting
+     states (preview/failed/etc), the redesigned waiting state has its own
+     full headline, so hide the generic one specifically while waiting is
+     the active state rather than duplicating a heading at the top. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-container:has(.swp-state[data-swp-state="waiting"].active) .swp-header {
+    display: none !important;
+  }
+
+  /* Compact layout while waiting: no generic header (hidden above), no
+     subhead line (removed from the markup below), and tighter spacing
+     throughout so the whole card + video has a real shot at fitting above
+     the fold. Scoped to the waiting state via :has() so the preview state's
+     spacing (and the section_spacing/card_padding theme settings it still
+     reads) is completely untouched.
+     To revert: delete this rule block and the two rules further down
+     tagged "waiting-state compact spacing", and restore
+     .swp-waiting-video-card's aspect-ratio to 4 / 5. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview:has(.swp-state[data-swp-state="waiting"].active) {
+    padding-top: 0.75rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-container:has(.swp-state[data-swp-state="waiting"].active) .swp-card {
+    padding-top: 1rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waiting-headline {
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-size: 31px !important;
+    font-weight: 700 !important;
+    color: #f43f5e !important;
+    margin: 0 !important;
+    padding: 0px 0px 8px 0px !important;
+    line-height: 1.15 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waiting-tagline {
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-style: italic !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    color: var(--swp-muted-text-color) !important;
+    margin: 0 0 1rem !important; /* waiting-state compact spacing (was 2rem) */
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-progress-section {
+    margin: 0 0 1rem !important; /* waiting-state compact spacing (was 2rem) */
+    text-align: left !important;
+  }
+
+  /* 2026-08-13: bold solid red/pink, same accent as the announcement bar
+     and the site's main button color, not a pastel tint, so it actually
+     pops instead of blending in. Equal margin top and bottom so the gap
+     from the video above matches the gap to whatever comes next below. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-ready-banner {
+    display: none !important;
+    text-align: center !important;
+    background: var(--swp-button-color) !important;
+    border: none !important;
+    color: #fff !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1rem !important;
+    font-size: calc(var(--swp-body-text-size) - 1px) !important;
+    font-weight: 700 !important;
+    margin: 1.25rem 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-ready-banner.swp-visible {
+    display: block !important;
+  }
+
+  /* 2026-09-08: deliberately NOT the bold solid "done" style above - this
+     shows when the song genuinely isn't ready yet, a solid accent-color fill
+     here would read as another "done" claim, exactly the bug this exists to
+     avoid. Muted background, outline only, same shape/spacing family so it
+     still feels like part of the same UI. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-almost-ready-banner {
+    display: none !important;
+    text-align: center !important;
+    background: transparent !important;
+    border: 1px dashed var(--swp-muted-text-color) !important;
+    color: var(--swp-muted-text-color) !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1rem !important;
+    font-size: calc(var(--swp-body-text-size) - 1px) !important;
+    font-weight: 600 !important;
+    margin: 1.25rem 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-almost-ready-banner.swp-visible {
+    display: block !important;
+  }
+
+  /* 2026-09-10: shown the moment an automatic Suno-retry is detected (see
+     retryInProgress in /api/preview/status), same muted/outline family as
+     the almost-ready banner above - never a "done" claim, just "something
+     is being handled". Can appear alongside either of the two banners
+     above depending on timing, deliberately not mutually exclusive. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-retry-banner {
+    display: none !important;
+    text-align: center !important;
+    background: transparent !important;
+    border: 1px dashed var(--swp-muted-text-color) !important;
+    color: var(--swp-muted-text-color) !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1rem !important;
+    font-size: calc(var(--swp-body-text-size) - 1px) !important;
+    font-weight: 600 !important;
+    margin: 1.25rem 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-retry-banner.swp-visible {
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-progress-label-row {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    margin: 0 0 0.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-progress-label {
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 1px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-progress-percent {
+    font-weight: 800 !important;
+    color: var(--swp-button-color) !important;
+    font-size: calc(var(--swp-body-text-size) + 4px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-progress-caption {
+    text-align: center !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    color: var(--swp-muted-text-color) !important;
+    margin: 0.75rem 0 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-steps {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    background: #fff !important;
+    border-radius: 1.25rem !important;
+    padding: 1rem !important;
+    margin: 0 0 1rem !important; /* waiting-state compact spacing (was 1.75rem) */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: var(--swp-step-label-spacing) !important;
+    flex-shrink: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-icon {
+    width: var(--swp-step-size) !important;
+    height: var(--swp-step-size) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: calc(var(--swp-step-size) * 0.47) !important;
+    line-height: 1 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-label {
+    font-size: var(--swp-step-label-font-size) !important;
+    font-weight: 600 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-done .swp-step-icon {
+    background: var(--swp-step-done-color) !important;
+    color: #fff !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-done .swp-step-label {
+    color: var(--swp-step-done-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-current .swp-step-icon {
+    background: var(--swp-step-current-color) !important;
+    color: #fff !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-current .swp-step-label {
+    color: var(--swp-step-current-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-upcoming .swp-step-icon {
+    background: var(--swp-step-upcoming-color) !important;
+    color: #fff !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-upcoming .swp-step-label {
+    color: var(--swp-step-upcoming-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-line {
+    /* Same theme-wide `div:empty{display:none}` gotcha documented above on
+       .swp-progress-fill, this div is also always empty, so it needs the
+       same override or it silently collapses to width 0. */
+    display: block !important;
+    align-self: center !important;
+    flex: 1 1 auto !important;
+    height: 2px !important;
+    background: #e5e7eb !important;
+    margin: 0 0.5rem !important;
+    margin-bottom: calc(var(--swp-step-size) / 2 + 0.2rem) !important;
+    min-width: 24px !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-step-line-done {
+    background: var(--swp-step-done-color) !important;
+  }
+
+  /* 2026-08-13: styled as a subtle yellow callout, same visual language as
+     the tip boxes on the make-a-song-form wizard. To revert: restore the
+     plain-text version (font-size/color/font-weight/margin only, no
+     background/border/padding/border-radius). */
+  /* 2026-08-13: tried as a yellow tip box, then tried plain (no
+     background/border/padding) per request. To revert to the boxed
+     version: add back background:#fffbeb, border:1px solid #fde68a,
+     border-radius:0.75rem, padding:0.625rem 1rem. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-intro {
+    text-align: center !important;
+    color: var(--swp-text-color) !important;
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    font-weight: 700 !important;
+    margin: 0 0 0.75rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waiting-video-card {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 340px !important; /* capped (was uncapped 100%) so the square doesn't eat the whole viewport height on wider screens */
+    margin: 0 auto !important;
+    aspect-ratio: 1 / 1 !important; /* was 4 / 5 */
+    border-radius: var(--swp-popup-corner-radius) !important;
+    overflow: hidden !important;
+    background: #000 !important;
+  }
+
+  /* 2026-08-12: on desktop there's plenty of vertical room, so the 340px
+     mobile cap (there to stop the square eating the viewport height on
+     phones) no longer needs to apply, let it scale up with the page,
+     still square, up to the width of the card itself. To revert: delete
+     this block. */
+  @media (min-width: 750px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waiting-video-card {
+      max-width: 100% !important;
+    }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waiting-video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  /* 2026-08-13: moved from top-left to bottom-left, and now holds only the
+     play/pause toggle. The mute toggle was removed (sound is already
+     unmuted from the tap-to-start button, no separate mute control
+     needed). The timer badge now occupies the top-left corner instead
+     (see .swp-video-timer below). To revert: change bottom back to top,
+     and re-add the swp-video-mute-toggle button + its listener in the JS
+     video setup block. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-controls {
+    position: absolute !important;
+    bottom: 0.85rem !important;
+    left: 0.85rem !important;
+    z-index: 2 !important;
+    display: flex !important;
+    gap: 0.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-playpause-toggle {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    border: none !important;
+    background: rgba(20, 16, 14, 0.6) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-playpause-toggle svg {
+    width: 15px !important;
+    height: 15px !important;
+    /* JS toggles which icon shows via inline style.display, not
+       !important here so that toggle can actually win. */
+    display: block;
+  }
+
+  /* 2026-08-13: on-video countdown badge, replaces the "Estimated time
+     remaining: X:XX" text that used to sit under the progress bar. The
+     progress-section's own caption is now hidden whenever a waiting video
+     exists (see the "unless has_waiting_video" guard in the markup below)
+     since the timer lives here instead. Just the raw MM:SS, no label text,
+     per request. To revert: delete this element + rule, restore the
+     unless-guard around .swp-countdown to always render, and change
+     tickVideoTimer() back to writing into countdownEl instead of
+     videoTimerBadgeEl. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-timer {
+    position: absolute !important;
+    top: 0.85rem !important;
+    left: 0.85rem !important;
+    z-index: 2 !important;
+    background: rgba(20, 16, 14, 0.6) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: 26px !important; /* 2026-08-13: doubled from 13px per request */
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 999px !important;
+    line-height: 1 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-tap-to-start {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 4 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.6rem !important;
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-tap-to-start.swp-hidden {
+    display: none !important;
+  }
+
+  /* 2026-08-15: large, clearly visible tap-to-watch invitation, shown on
+     BOTH mobile and desktop (desktop used to autoplay immediately instead,
+     with nothing to notice/click). To revert to desktop-autoplaying: restore
+     the isDesktopViewport()/attemptDesktopAutoplay() JS block and the
+     min-width:750px display:none override removed below. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-tap-to-start-icon {
+    width: 92px !important;
+    height: 92px !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-tap-to-start-icon svg {
+    width: 34px !important;
+    height: 34px !important;
+    fill: var(--swp-button-color, #e11d48) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-video-tap-to-start-label {
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-container:has(.swp-state[data-swp-state="preview"].active) .swp-header {
+    display: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview [data-swp-state="preview"] {
+    text-align: left !important;
+  }
+
+  /* Compact layout for the preview state, same approach as the waiting
+     state above: less top padding, tighter spacing, so more fits above the
+     fold. Scoped via :has() so nothing here touches the waiting state. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview:has(.swp-state[data-swp-state="preview"].active) {
+    padding-top: 1.25rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-container:has(.swp-state[data-swp-state="preview"].active) .swp-card {
+    padding-top: 1.75rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-preview-headline {
+    text-align: center !important;
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-size: calc(var(--swp-heading-font-size) * 0.75) !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    margin: 0 0 calc(0.5rem * var(--swp-heading-spacing)) !important;
+    padding: var(--swp-preview-headline-padding-top) 0 var(--swp-preview-headline-padding-bottom) !important;
+    line-height: 1.2 !important;
+  }
+
+  @media (max-width: 540px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-preview-headline {
+      padding: var(--swp-preview-headline-padding-top-mobile) 0 var(--swp-preview-headline-padding-bottom-mobile) !important;
+    }
+  }
+
+  /* 2026-08-17: capitalize just the recipient's name (e.g. "MAYA's Song
+     to Remember"), not the surrounding "'s Cherished Melody" text - per
+     request. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-song-title-name,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-preview-ended-name,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-song-name,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-title-name,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-second-version-title-name {
+    text-transform: uppercase !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-preview-subhead {
+    text-align: center !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    margin: 0 0 1rem !important; /* was 2rem */
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-player-card {
+    background: #fff !important;
+    /* Deliberately shares --swp-popup-corner-radius with the waiting
+       video card above it (see that rule) - this card is what "pops up"
+       right under the video once the timer finishes, so the two are
+       meant to visually match. */
+    border-radius: var(--swp-popup-corner-radius) !important;
+    padding: 2rem 1.5rem 1.5rem !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    outline: 1px solid #ffe4e6 !important;
+    text-align: center !important;
+    margin: 0 0 1.25rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-box {
+    display: none !important;
+    position: relative !important;
+    margin: 0 0 2.5rem !important;
+    text-align: left !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-box.swp-visible {
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-header {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    margin-bottom: 0.7rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-avatar {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+    box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-name {
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    font-weight: 700 !important;
+    color: inherit !important;
+    line-height: 1.25 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-role {
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+    color: #78716c !important;
+    font-weight: 500 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-bubbles {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.35rem !important;
+    margin-bottom: 0.85rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-bubble-row {
+    display: flex !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-bubble-row.in {
+    justify-content: flex-start !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-bubble-row.out {
+    justify-content: flex-end !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-bubble {
+    max-width: 84% !important;
+    padding: 0.55rem 0.85rem !important;
+    border-radius: 1.1rem !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    line-height: 1.4 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-bubble.in {
+    background: #f1f1f3 !important;
+    color: inherit !important;
+    border-bottom-left-radius: 0.3rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-bubble.in.muted {
+    color: #78716c !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-bubble.out {
+    background: var(--swp-button-color) !important;
+    color: #fff !important;
+    border-bottom-right-radius: 0.3rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-compose {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-compose.swp-hidden {
+    display: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-textarea {
+    flex: 1 !important;
+    border: 1px solid #ffe4e6 !important;
+    background: #fff5f6 !important;
+    border-radius: 999px !important;
+    padding: 0.6rem 1rem !important;
+    font-family: inherit !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    color: inherit !important;
+    resize: none !important;
+    min-height: 1.2rem !important;
+    max-height: 5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-submit {
+    height: 38px !important;
+    padding: 0 1.1rem !important;
+    border-radius: 999px !important;
+    background: var(--swp-button-color) !important;
+    border: none !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-submit:disabled {
+    opacity: 0.6 !important;
+    cursor: default !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-error {
+    display: none !important;
+    margin: 0.5rem 0 0 !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    color: #b91c1c !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-error.swp-visible {
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-confirm-gate {
+    display: none !important;
+    margin: 0.65rem 0 1.75rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-confirm-gate.swp-visible {
+    display: block !important;
+  }
+
+  /* Styled as a real Maya chat bubble - same gray fill and rounded shape as
+     the other "in" bubbles above, per direct feedback that this should read
+     as part of the conversation, not a separate notice box. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-confirm-text {
+    max-width: 84% !important;
+    margin: 0 0 0.6rem !important;
+    padding: 0.55rem 0.85rem !important;
+    border-radius: 1.1rem !important;
+    border-bottom-left-radius: 0.3rem !important;
+    background: #f1f1f3 !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    line-height: 1.4 !important;
+    color: inherit !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-confirm-buttons {
+    display: flex !important;
+    gap: 0.5rem !important;
+    flex-wrap: wrap !important;
+    padding-top: 1.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-add-detail-btn,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-produce-btn {
+    flex: 1 !important;
+    min-width: 120px !important;
+    height: 38px !important;
+    padding: 0 0.9rem !important;
+    border-radius: 999px !important;
+    font-weight: 700 !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    cursor: pointer !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-add-detail-btn {
+    background: #fff !important;
+    border: 1px solid var(--swp-button-color) !important;
+    color: var(--swp-button-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-produce-btn {
+    background: var(--swp-button-color) !important;
+    border: none !important;
+    color: #fff !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-add-detail-btn:disabled,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-produce-btn:disabled {
+    opacity: 0.6 !important;
+    cursor: default !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-content.swp-hidden {
+    display: none !important;
+  }
+
+  /* 2026-10-06: reworked from a full-box blurred overlay to a small,
+     in-flow card matching .swp-feedback-done-state's own size/shape - per
+     direct feedback it was too big and looked like it took over the whole
+     box; the chat is now hidden (via .swp-feedback-content.swp-hidden)
+     rather than blurred behind it, same pattern the done-state already
+     uses once a fix completes. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-loading-state {
+    display: none !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0.75rem !important;
+    padding: 1.5rem 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-loading-state.swp-visible {
+    display: flex !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-spinner-lg {
+    display: inline-block !important;
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    border: 4px solid #ffe4e6 !important;
+    border-top-color: var(--swp-button-color) !important;
+    animation: swp-feedback-spin 0.8s linear infinite !important;
+    flex-shrink: 0 !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-spinner-lg {
+      animation: none !important;
+    }
+  }
+
+  @keyframes swp-feedback-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-loading-text {
+    margin: 0 !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important;
+    color: inherit !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-done-state {
+    display: none !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0.75rem !important;
+    padding: 1.5rem 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-done-state.swp-visible {
+    display: flex !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-done-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    background: #dcfce7 !important;
+    color: var(--swp-song-ready-green) !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-done-text {
+    margin: 0 !important;
+    font-size: calc(var(--swp-body-text-size) - 1px) !important;
+    font-weight: 700 !important;
+    color: var(--swp-song-ready-green) !important;
+  }
+
+  /* "Press play above!" stays inline with the main message on desktop; on
+     mobile it drops to its own line, per direct request. */
+  @media (max-width: 540px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-done-sub {
+      display: block !important;
+    }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-feedback-undo-btn {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    color: #78716c !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+    font-weight: 400 !important;
+    text-decoration: underline !important;
+    cursor: pointer !important;
+    margin-top: 0.2rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-play-btn-wrap {
+    position: relative !important;
+    width: 96px !important;
+    height: 96px !important;
+    margin: 0 auto 0.75rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-play-btn-glow {
+    position: absolute !important;
+    inset: -10px !important;
+    border-radius: 50% !important;
+    background: var(--swp-button-color) !important;
+    opacity: 0.15 !important;
+    animation: swp-glow-pulse 2s ease-in-out infinite !important;
+  }
+
+  @keyframes swp-glow-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(1.12); opacity: 0.3; }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-play-btn {
+    position: relative !important;
+    z-index: 1 !important;
+    width: 96px !important;
+    height: 96px !important;
+    border: none !important;
+    border-radius: 50% !important;
+    background: var(--swp-button-color) !important;
+    color: #fff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 8px 20px -6px rgba(244, 63, 94, 0.5) !important;
+    transition: background 0.2s ease, box-shadow 0.2s ease !important;
+  }
+
+  /* 2026-10-11: a regenerated song that hasn't been played yet in its new
+     form - button and waveform both turn green, and stay green (not a
+     timed flash) until the visitor actually presses play, driven by
+     data.previewFixUndoAvailable on every poll tick plus a per-order
+     localStorage flag (see applyFixUnplayedState below), so this is
+     correct on a live transition, a fresh page load arriving after the
+     fix already finished, and a reload - not just the one case a session
+     happened to see the audio change live. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-play-btn.swp-fix-unplayed {
+    background: var(--swp-song-ready-green) !important;
+    box-shadow: 0 8px 20px -6px rgba(22, 101, 52, 0.5) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waveform.swp-fix-unplayed .swp-waveform-bar {
+    background: var(--swp-song-ready-green) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-play-btn svg {
+    /* Not !important, the play/pause icons toggle visibility via inline
+       style="display:..." set by JS (updatePlayUI in the script below), and
+       an !important rule here would permanently win over that, which is
+       exactly what was making both icons show at once regardless of
+       playback state. */
+    width: 30px !important;
+    height: 30px !important;
+    display: block;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-play-status-label {
+    font-weight: 700 !important;
+    color: var(--swp-button-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    margin: 0 0 1.5rem !important;
+    min-height: 1.2em !important;
+  }
+
+  /* 2026-10-11: the end-of-preview note is informational copy, not a call
+     to action like "Tap to play"/"Tap to resume" - black, not the button's
+     red, so it does not read as another button label. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-play-status-label.swp-preview-ended-note {
+    color: var(--swp-text-color) !important;
+  }
+
+  /* 2026-10-11: "Buy now and hear the full song." on its own line, desktop
+     only - inline (flows with the rest of the sentence) everywhere below
+     541px, so mobile keeps wrapping naturally. */
+  @media (min-width: 541px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-preview-ended-note-break {
+      display: block !important;
+      margin-top: 0.3em !important;
+    }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waveform {
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    height: 44px !important;
+    margin: 0 0 0.5rem !important;
+    cursor: pointer !important;
+    /* 2026-09-21: without this, a finger drag on the waveform (to scrub
+       playback position) gets intercepted by the browser as a page-scroll
+       gesture on touch devices instead of reaching our pointermove
+       handler below. */
+    touch-action: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waveform-bar {
+    /* Same theme-wide div:empty{display:none} gotcha as .swp-progress-fill
+       and .swp-step-line above, each bar is a childless div, so without
+       this override every one of them silently collapses to zero size. */
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 2px !important;
+    border-radius: 2px !important;
+    background: #ede4dd !important;
+    transition: background 0.1s !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-waveform-bar.swp-played {
+    background: var(--swp-button-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-time-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    color: var(--swp-muted-text-color) !important;
+    font-weight: 600 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-preview-ended-box {
+    background: transparent !important;
+    padding: 0.5rem 1.25rem 1.25rem !important;
+    text-align: center !important;
+    margin: 0 0 1.25rem !important;
+    display: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-preview-ended-box.visible {
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-preview-ended-sub {
+    display: inline-block !important;
+    color: var(--swp-text-color) !important;
+    margin: 0 auto !important;
+    font-weight: 700 !important;
+    font-size: calc(var(--swp-body-text-size) + 2px) !important;
+    border: 2px dashed var(--swp-button-color) !important;
+    border-radius: 999px !important;
+    padding: 0.65rem 1.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-social-proof-box {
+    background: var(--swp-social-proof-bg) !important;
+    border-radius: var(--swp-social-proof-radius) !important;
+    padding: var(--swp-social-proof-padding) !important;
+    text-align: center !important;
+    box-shadow: var(--swp-social-proof-shadow) !important;
+    margin: 0 0 2.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-avatar-row {
+    display: flex !important;
+    justify-content: center !important;
+    margin: 0 0 0.75rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-avatar-mini {
+    width: var(--swp-social-proof-avatar-size) !important;
+    height: var(--swp-social-proof-avatar-size) !important;
+    border-radius: 50% !important;
+    border: 2px solid #fff !important;
+    margin-left: -10px !important;
+    overflow: hidden !important;
+    background: linear-gradient(160deg, #fff1f2, #fffbeb) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-avatar-mini:first-child {
+    margin-left: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-avatar-mini img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-social-proof-count {
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    font-size: var(--swp-social-proof-count-font-size) !important;
+    margin: 0 0 0.35rem !important;
+  }
+
+  @media (max-width: 540px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-social-proof-box {
+      padding: var(--swp-social-proof-padding-mobile) !important;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-avatar-mini {
+      width: var(--swp-social-proof-avatar-size-mobile) !important;
+      height: var(--swp-social-proof-avatar-size-mobile) !important;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-social-proof-count {
+      font-size: var(--swp-social-proof-count-font-size-mobile) !important;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-social-proof-quote {
+      font-size: var(--swp-social-proof-quote-font-size-mobile) !important;
+    }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-social-proof-quote {
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-style: italic !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: var(--swp-social-proof-quote-font-size) !important;
+    margin: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-social-proof-quote-note {
+    display: block !important;
+    margin-top: 0.25rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-discount-banner {
+    /* Background/border color are theme-editor settings now (discount_bg_color/
+       discount_border_color) - change them there rather than here. Default
+       #fffbea is intentionally close to the page background, so a border is
+       what actually makes the banner stand out; keep dark text for contrast
+       against a light fill if changing colors. */
+    background: var(--swp-discount-bg) !important;
+    /* 2026-11-09: text color is a theme-editor setting (discount_text_color),
+       so a dark box (Anja: black) can have light text. */
+    color: var(--swp-discount-text) !important;
+    border: var(--swp-discount-border) !important;
+    border-radius: var(--swp-discount-radius) !important;
+    padding: 2rem 1.5rem !important;
+    text-align: center !important;
+    margin: 0 0 1.5rem !important;
+  }
+
+  /* (note trimmed 12-17) */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-discount-banner.swp-discount-banner-flat {
+    border: none !important;
+    border-radius: 0 !important;
+    width: 100vw !important;
+    margin-top: -2px !important;
+    margin-bottom: -2px !important;
+    margin-left: calc(-1 * (100vw - 100%) / 2) !important;
+    margin-right: calc(-1 * (100vw - 100%) / 2) !important;
+    /* The small negative top/bottom margin covers a thin seam where this
+       otherwise-normal-flow element crosses .swp-card's own 1px pink
+       outline (#ffe4e6) - that outline is a real, separate line from this
+       banner's own border (which IS correctly removed above), and without
+       this the outline shows as a thin colored line right at the point
+       this wider banner starts breaking out of the card. */
+    position: relative !important;
+    z-index: 1 !important;
+    box-sizing: border-box !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-discount-heading {
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-weight: 700 !important;
+    font-size: var(--swp-discount-heading-font-size) !important;
+    margin: 0 0 calc(0.5rem * var(--swp-heading-spacing)) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-discount-body {
+    font-size: var(--swp-discount-body-font-size) !important;
+    line-height: 1.5 !important;
+    opacity: 0.9 !important;
+    margin: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-discount-body mark {
+    /* Background color, text color, and padding are all theme-editor
+       settings (discount_mark_bg_color/discount_mark_text_color/
+       discount_mark_padding_v/discount_mark_padding_h) - change them there
+       rather than here. */
+    background: var(--swp-discount-mark-bg) !important;
+    color: var(--swp-discount-mark-text) !important;
+    font-weight: 700 !important;
+    padding: var(--swp-discount-mark-padding) !important;
+    border-radius: 0.3em !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-card {
+    background: #fff !important;
+    border-radius: 1.25rem !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    margin: 2.5rem 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-head-row,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-grid-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-head {
+    padding: 0.75rem 0.5rem !important;
+    text-align: center !important;
+    font-weight: 800 !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  /* 2026-08-17: "Other gifts" header was #a8a29e on #f7f4f1 - both very
+     light, low contrast, easy to miss next to the bold "us" column.
+     Darkened text and gave it a slightly stronger background tint so it
+     reads as a real header, while still staying visually secondary to
+     the "A Cherished Melodies" column. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-head-them {
+    color: #57534e !important;
+    background: #ece6e1 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-head-us {
+    color: #fff !important;
+    background: var(--swp-button-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-grid-row {
+    border-bottom: 1px solid #f1e9e3 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-grid-row:last-of-type {
+    border-bottom: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-cell {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: var(--swp-comparison-align-items) !important;
+    justify-content: var(--swp-comparison-justify) !important;
+    text-align: var(--swp-comparison-text-align) !important;
+    gap: 0.5rem !important;
+    padding: var(--swp-comparison-cell-padding) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-cell-them {
+    /* Was #a8a29e, hard to read against white, darker but still visibly
+       secondary next to the bold "us" column. */
+    color: #78716c !important;
+    border-right: 1px solid #f1e9e3 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-cell-us {
+    background: #fff5f5 !important;
+    color: var(--swp-text-color) !important;
+    font-weight: 600 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-cell-icon {
+    flex-shrink: 0 !important;
+    font-size: 1.5rem !important;
+    line-height: 1 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-cell-text {
+    font-size: var(--swp-comparison-text-size) !important;
+    line-height: 1.35 !important;
+  }
+
+  @media (max-width: 540px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-cell {
+      padding: var(--swp-comparison-cell-padding-mobile) !important;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-comparison-cell-text {
+      font-size: var(--swp-comparison-text-size-mobile) !important;
+    }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-offer-divider {
+    border: none !important;
+    border-top: 2px solid #ede4dd !important;
+    margin: var(--swp-divider-spacing) 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-delivery-heading {
+    /* This is the actual decision point on the page, so it gets more size
+       and space than the other section headings instead of matching them. */
+    text-align: center !important;
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-weight: 800 !important;
+    font-size: calc(var(--swp-body-text-size) + 11px) !important;
+    color: var(--swp-text-color) !important;
+    /* 2026-10-03: split out of the old "margin: 0.5rem 0 ..." shorthand so
+       offer_to_delivery_spacing can ADD to the existing 0.5rem baseline
+       instead of replacing it - the exclusive-offer banner's own style
+       (full_width) suppresses the divider that used to create this gap,
+       leaving this fixed 0.5rem as the only spacing, with no setting to
+       adjust it until now. */
+    margin-top: calc(0.5rem + var(--swp-offer-to-delivery-spacing)) !important;
+    margin-right: 0 !important;
+    margin-bottom: calc(1.75rem * var(--swp-heading-spacing)) !important;
+    margin-left: 0 !important;
+    scroll-margin-top: 1.5rem !important; /* clearance for the sticky-bar-CTA scrollIntoView() jump */
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.85rem !important;
+    background: #fff !important;
+    border: 2px solid #ede4dd !important;
+    border-radius: 1.25rem !important;
+    padding: 1.1rem 1.25rem !important;
+    min-height: 78px !important; /* 2026-12-16 (Anja): all delivery cards the same height (86 tried, rejected) */
+    margin: 0 0 calc(0.85rem * var(--swp-box-spacing)) !important;
+    cursor: pointer !important;
+    text-align: left !important;
+  }
+
+  /* 2026-12-16 (Anja picked option 7 in the design of 6): the add-ons are simple rows
+     (no boxes), checkboxes centred under the round delivery buttons, titles in line with
+     the delivery titles, +$ prices in line with the delivery prices; plain Total line. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-option.swp-addon-option {
+    border: none !important;
+    border-bottom: 1px solid #EEEAEA !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 12px 14.5px 12px 15.5px !important;
+    gap: 6.5px !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-option.swp-addon-option:last-of-type {
+    border-bottom: none !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-option .swp-addon-desc.swp-addon-desc {
+    font-size: 13px !important;
+    letter-spacing: 0.01em !important;
+    margin-top: 2px !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addons-divider.swp-addons-divider {
+    margin: 30px 0 6px !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-total-price-row.swp-total-price-row {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-top: 1px solid #BDBDBD !important; /* same as the Optional extras line */
+    border-radius: 0 !important;
+    margin-top: 6px !important;
+    padding: 14px 4px 6px !important;
+  }
+  /* 2026-12-18 (Anja): the total now shows inside the BUY NOW button, so the
+     Total text is hidden; only its line above the button stays. The value
+     element stays in the page (updateTotalPrice still writes to it). */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-total-price-row.swp-total-price-row > * {
+    display: none !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-total-price-row.swp-total-price-row {
+    padding: 0 !important;
+    margin: 1px 0 16px !important;
+  }
+  /* 2026-12-18 (Anja): both lines sit in the middle of the text above and below.
+     Line between the add-ons: 15.5px from the text baseline above to the line and
+     from the line to the checkbox below (was 18 / 13), so 2px moves from each
+     row's bottom padding to its top padding (the divider gives the 2px back, so
+     the first add-on does not move). Line above BUY NOW: 16px baseline to line and
+     line to button (was 22.5 / 10), via the Total row margins above. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-option.swp-addon-option {
+    padding-top: 14px !important;
+    padding-bottom: 10px !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addons-divider.swp-addons-divider {
+    margin-bottom: 4px !important;
+  }
+  @media (max-width: 379px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-option.swp-addon-option { padding: 14px 12px 10px 13px !important; gap: 4px !important; }
+  }
+
+  /* 2026-12-16 (Anja): "Most chosen" sits on its own line under "1-Day Delivery", inside the card, without making the card taller. */
+  /* Anja 12-16 (2nd try): "1-Day Delivery" stays in the middle of the card, in line with
+     the round button; "Most chosen" hangs below it (taken out of the flow, so the card
+     keeps its 78px height), halfway between the title and the card's bottom outline. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option[data-tier="rush"] .swp-tier-label {
+    line-height: 1.15 !important;
+    position: relative !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option .swp-tier-badge.swp-tier-badge {
+    position: absolute !important;
+    left: 0 !important;
+    top: calc(100% + var(--swp-badge-gap, 2.7px)) !important;
+    display: block !important;
+    width: max-content !important;
+    margin: 0 !important;
+    padding: 4px 10px !important;
+    line-height: 1.1 !important;
+  }
+  /* From 22 Dec (Christmas card on the page): no "Most chosen" (Anja 12-16), title back in the middle. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.swp-xmas-active .swp-tier-option[data-tier="rush"] .swp-tier-badge {
+    display: none !important;
+  }
+
+
+  /* 2026-12-16: the Christmas card stays hidden until the backend offers it. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option.swp-tier-xmas:not(.swp-xmas-on) {
+    display: none !important;
+  }
+
+  /* Exclusive look (Anja 12-16): white card like the others, dashed coral border, solid coral band on top (option 9). */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option.swp-tier-xmas {
+    background: #fff !important;
+    border: 2px dashed #DB5461 !important;
+    margin-top: 14px !important;
+    padding-top: 36px !important;
+    gap: 0.7rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-xmas .swp-tier-label {
+    min-width: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option.swp-tier-xmas.swp-selected {
+    border-style: solid !important;
+    background: #fff5f5 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-ribbon {
+    /* 2026-12-16 (Anja picked option 9): solid coral band across the top of the card, covering the top of the dashed outline. */
+    position: absolute !important;
+    top: -2px !important;
+    left: -2px !important;
+    right: -2px !important;
+    bottom: auto !important;
+    transform: none !important;
+    text-align: center !important;
+    background: #DB5461 !important;
+    color: #fff !important;
+    font-family: "Inter", system-ui, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+    padding: 8px 0 6px !important;
+    border-radius: 12.5px 12.5px 0 0 !important;
+    box-shadow: none !important;
+    white-space: nowrap !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-sub {
+    display: block !important;
+    font-weight: 400 !important;
+    color: #6B6B6B !important;
+    font-size: clamp(10px, 3vw, 12px) !important;
+    line-height: 1.4 !important;
+    white-space: nowrap !important;
+    margin-top: 0.1rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option.swp-selected {
+    border-color: var(--swp-button-color) !important;
+    background: #fff5f5 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option input {
+    width: 22px !important;
+    height: 22px !important;
+    accent-color: var(--swp-button-color) !important;
+    flex-shrink: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-icon {
+    font-size: 1.1rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-label {
+    flex: 1 1 auto !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    font-size: var(--swp-tier-label-font-size) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-prices {
+    text-align: right !important;
+    flex-shrink: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-price-was {
+    /* 2026-12-16 (Anja): compare-at price in front of the price, same line, so all three cards are the same height. */
+    display: inline !important;
+    margin-right: 0.35em !important;
+    text-decoration: line-through !important;
+    color: #a8a29e !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-price-now {
+    display: inline !important;
+    font-weight: 800 !important;
+    color: var(--swp-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) + 4px) !important;
+    line-height: 1.2 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-save {
+    display: block !important;
+    color: #16a34a !important;
+    font-weight: 700 !important;
+    font-size: calc(var(--swp-body-text-size) - 5px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-badge {
+    /* Was position:absolute, floating above the card, which is what put it
+       directly over the was-price ("$319") in the corner. Inline now, right
+       next to the tier label text, so it can't collide with anything. */
+    display: inline-block !important;
+    vertical-align: middle !important;
+    margin-left: 0.35rem !important;
+    background: var(--swp-button-color) !important;
+    color: #fff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.03em !important;
+    text-transform: uppercase !important;
+    padding: 0.2rem 0.55rem !important;
+    border-radius: 999px !important;
+  }
+
+  /* 2026-12-17 (Anja): equal space above the price and below SAVE (tight line spacing on both lines). */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-prices.swp-tier-prices { line-height: 1.2 !important; }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-save.swp-tier-save { line-height: 1.2 !important; margin-top: 1px !important; }
+
+  /* 2026-12-17 (Anja, staging test): "Most chosen" only on desktop, right next to "1-Day Delivery"; never on phones. */
+  @media (max-width: 749px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option .swp-tier-badge.swp-tier-badge { display: none !important; }
+  }
+  @media (min-width: 750px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option .swp-tier-badge.swp-tier-badge {
+      position: static !important;
+      display: inline-block !important;
+      vertical-align: middle !important;
+      margin: -2px 0 0 10px !important;
+      padding: 4px 10px !important;
+    }
+  }
+
+  /* 2026-12-16 (Anja): same-height cards on small phones too: titles stay on one line. */
+  @media (max-width: 379px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option { padding-left: 1rem !important; padding-right: 1rem !important; gap: 0.6rem !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-label { white-space: nowrap !important; font-size: 13.5px !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-option .swp-tier-badge.swp-tier-badge { --swp-badge-gap: 3.7px; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-price-was { font-size: calc(var(--swp-body-text-size) - 5px) !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-tier-price-now { font-size: calc(var(--swp-body-text-size) + 0px) !important; }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-option {
+    /* Was a bright dashed rose border + pink-tinted background, the same
+       loud treatment as the primary CTA, competing with the actual
+       decision (tier + buy) instead of sitting quietly underneath it.
+       Plain card styling now, same as an unselected tier option. */
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 0.85rem !important;
+    background: #fff !important;
+    border: 1px solid #ede4dd !important;
+    border-radius: 1.25rem !important;
+    padding: 1.1rem 1.25rem !important;
+    margin: 0 0 calc(1.5rem * var(--swp-box-spacing)) !important;
+    cursor: pointer !important;
+    text-align: left !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-option input {
+    width: 22px !important;
+    height: 22px !important;
+    accent-color: var(--swp-button-color) !important;
+    flex-shrink: 0 !important;
+    margin-top: 0.15rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-text {
+    flex: 1 1 auto !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-title-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 0.75rem !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-price {
+    color: var(--swp-button-color) !important;
+    flex-shrink: 0 !important;
+    /* 2026-12-16 (Anja): a bit bigger, still smaller than the delivery prices (body + 4px). */
+    font-size: calc(var(--swp-body-text-size) + 1px) !important;
+    font-weight: 800 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addons-divider {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 16px 0 10px !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addons-divider-line {
+    flex: 1 1 auto !important;
+    height: 1px !important;
+    background: #BDBDBD !important; /* 12-16 (Anja): darker, clearly separates the extras */
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addons-divider-label {
+    font-family: "Inter", system-ui, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: #6B6B6B !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-addon-desc {
+    margin: calc(0.3rem * var(--swp-heading-spacing)) 0 0 !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Nested inside the same .swp-addon-option label as the checkbox itself
+     (one box, not two) - just flows naturally as part of that card's text
+     column, no separate background/border/card styling of its own. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-second-version-genre-picker {
+    margin: 0.6rem 0 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-second-version-genre-label {
+    margin: 0 0 0.5rem !important;
+    font-weight: 400 !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-second-version-genre-pills {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+    /* Rounded pill shapes optically read as indented compared to the
+       sharp-edged text directly above them, even with identical bounding
+       boxes (their curved left edge has less visual "mass" than a flat
+       line of text) - this small negative offset compensates so the row
+       reads as aligned rather than technically-measuring as aligned. */
+    margin-left: -3px !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-second-version-genre-pill {
+    /* margin: 0 resets a default browser <button> margin that otherwise
+       shifts the whole pill row a few px right of the plain text above it
+       (the label paragraph has no such default, so without this reset the
+       two visibly don't line up). */
+    margin: 0 !important;
+    font: inherit !important;
+    background: #fff !important;
+    border: 1px solid var(--swp-button-color) !important;
+    border-radius: 999px !important;
+    padding: 0.4rem 0.9rem !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+    color: var(--swp-text-color) !important;
+    cursor: pointer !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-second-version-genre-pill.is-selected {
+    background: var(--swp-button-color) !important;
+    border-color: var(--swp-button-color) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-total-price-row {
+    display: flex !important;
+    align-items: baseline !important;
+    justify-content: space-between !important;
+    background: #fff !important;
+    border-radius: 1rem !important;
+    padding: 0.9rem 1.25rem !important;
+    margin: 0 0 calc(1rem * var(--swp-box-spacing)) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-total-price-label {
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 1px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-total-price-value {
+    font-weight: 800 !important;
+    color: var(--swp-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) + 6px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-trust-checks {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+    margin: 0.85rem 0 0 !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+    color: #16a34a !important;
+    font-weight: var(--swp-trust-checks-weight) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-guarantee-card {
+    /* Restyled 2026-08-17 to match the yellow discount-offer card above it
+       (same background/border/radius/padding/centering), per request -
+       was a left-aligned white card with a small green icon circle.
+       "Size" is a single percentage that scales padding + icon + text
+       together, rather than a CSS transform:scale (which would leave
+       mismatched blank space/overlap around the card instead of actually
+       changing its layout size). */
+    background: var(--swp-guarantee-card-bg) !important;
+    border: var(--swp-guarantee-card-border) !important;
+    border-radius: var(--swp-guarantee-card-radius) !important;
+    /* Base padding still scales with the "size" percentage above; the new
+       padding_v/padding_h settings ADD extra space on top of that (so text
+       can be pushed further from the card's border/edge without also
+       having to change the overall size). */
+    padding: calc(calc(2rem * var(--swp-guarantee-card-size)) + var(--swp-guarantee-card-padding-v)) calc(calc(1.5rem * var(--swp-guarantee-card-size)) + var(--swp-guarantee-card-padding-h)) !important;
+    margin: calc(1.5rem * var(--swp-box-spacing)) 0 0 !important;
+    text-align: center !important;
+    box-shadow: var(--swp-guarantee-card-shadow) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-guarantee-icon {
+    /* 2026-08-17: moved inline before the heading text (was a separate
+       block sitting above it), per request. */
+    display: inline-block !important;
+    font-size: calc(1.35rem * var(--swp-guarantee-card-size)) !important;
+    line-height: 1 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-guarantee-title {
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    margin: 0 0 calc(0.5rem * var(--swp-heading-spacing)) !important;
+    font-size: calc((var(--swp-body-text-size) + 2px) * var(--swp-guarantee-card-size)) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-guarantee-text {
+    margin: 0 !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: calc((var(--swp-body-text-size) - 3px) * var(--swp-guarantee-card-size)) !important;
+    line-height: 1.5 !important;
+    opacity: 0.9 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-heading,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-reviews-heading {
+    text-align: center !important;
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    margin: 3rem 0 0.35rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-heading {
+    font-size: var(--swp-next-heading-font-size) !important;
+    margin-bottom: var(--swp-next-heading-padding-bottom) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-reviews-heading {
+    font-size: var(--swp-reviews-heading-font-size) !important;
+    margin-bottom: calc(0.35rem * var(--swp-heading-spacing)) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-sub,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-reviews-sub {
+    text-align: center !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    margin: 0 0 1.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.65rem !important;
+    margin: 0 0 calc(0.85rem * var(--swp-box-spacing)) !important;
+  }
+
+  @media (max-width: 540px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-step {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 0.35rem !important;
+    background: var(--swp-next-card-bg) !important;
+    border: var(--swp-next-card-border) !important;
+    border-radius: var(--swp-next-card-radius) !important;
+    padding: 1.1rem 0.85rem !important;
+    box-shadow: var(--swp-next-card-shadow) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-step-icon {
+    font-size: 1.75rem !important;
+    line-height: 1 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-step-title {
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    margin: 0 !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    line-height: 1.25 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-next-step-desc {
+    margin: 0 !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 5px) !important;
+    line-height: 1.3 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-trustpilot-badge {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.6rem !important;
+    background: #fff !important;
+    border-radius: 1rem !important;
+    padding: 0.85rem !important;
+    margin: 0 0 1rem !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-trustpilot-stars {
+    color: #00b67a !important;
+    letter-spacing: 0.1em !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-rating-summary-card {
+    background: #fff !important;
+    border-radius: 1.25rem !important;
+    padding: 1.5rem !important;
+    margin: 0 0 1.5rem !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-rating-summary-top {
+    display: flex !important;
+    align-items: baseline !important;
+    gap: 0.75rem !important;
+    margin: 0 0 0.25rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-rating-average {
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-weight: 800 !important;
+    font-size: calc(var(--swp-body-text-size) + 12px) !important;
+    color: var(--swp-text-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-rating-stars {
+    color: #f59e0b !important;
+    letter-spacing: 0.05em !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-rating-count {
+    color: var(--swp-muted-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    margin: 0 0 1rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-rating-bar-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    margin: 0 0 0.4rem !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+    color: var(--swp-muted-text-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-rating-bar-track {
+    flex: 1 1 auto !important;
+    height: 8px !important;
+    background: #f3ede7 !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-rating-bar-fill {
+    display: block !important;
+    height: 100% !important;
+    background: #f59e0b !important;
+    border-radius: 999px !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-card {
+    background: #fff !important;
+    border-radius: 1.25rem !important;
+    overflow: hidden !important;
+    margin: 0 0 1.25rem !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+    text-align: left !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-photo {
+    width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-body {
+    padding: 1.25rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-meta {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    margin: 0 0 0.6rem !important;
+    font-size: calc(var(--swp-body-text-size) - 4px) !important;
+    color: var(--swp-muted-text-color) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-stars {
+    color: #00b67a !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-quote {
+    margin: 0 0 0.85rem !important;
+    color: var(--swp-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    line-height: 1.5 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-author {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-author-avatar {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    background: #f3ede7 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-author-name {
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-review-verified {
+    color: #16a34a !important;
+    font-size: calc(var(--swp-body-text-size) - 5px) !important;
+    font-weight: 600 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-empty-note {
+    text-align: center !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    color: var(--swp-accent-deep, #be123c) !important;
+    background: #fff1f2 !important;
+    border: 1px dashed #fda4af !important;
+    border-radius: 0.75rem !important;
+    padding: 1rem 1.25rem !important;
+    margin: 0 0 1.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-back-to-offer-btn {
+    /* 2026-08-17: the sticky bar hides for good once a visitor reaches
+       the delivery-tier/upsells section (see the sticky-bar fix further
+       down), so scrolling further to the reviews/FAQ area left no way
+       back up to the offer. This plain (non-sticky) button fixes that -
+       placed right above the FAQ questions, scrolls back to the offer,
+       never touches checkout directly. */
+    display: block !important;
+    margin: 3rem auto 0 !important;
+    background: none !important;
+    border: 1.5px solid var(--swp-button-color) !important;
+    color: var(--swp-button-color) !important;
+    font-weight: 700 !important;
+    font-size: calc(var(--swp-body-text-size) - 3px) !important;
+    padding: 0.65rem 1.5rem !important;
+    border-radius: 999px !important;
+    cursor: pointer !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-faq-heading {
+    text-align: center !important;
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-weight: 700 !important;
+    font-size: calc(var(--swp-body-text-size) + 8px) !important;
+    color: var(--swp-text-color) !important;
+    margin: 3rem 0 calc(0.35rem * var(--swp-heading-spacing)) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-faq-sub {
+    text-align: center !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: calc(var(--swp-body-text-size) - 2px) !important;
+    margin: 0 0 1.5rem !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-faq-item {
+    border-bottom: 1px solid #ede4dd !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-faq-question {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1rem !important;
+    background: none !important;
+    border: none !important;
+    text-align: left !important;
+    padding: 1.1rem 0 !important;
+    cursor: pointer !important;
+    font-family: var(--font-heading-family), Georgia, "Times New Roman", serif !important;
+    font-weight: 700 !important;
+    color: var(--swp-text-color) !important;
+    font-size: var(--swp-faq-question-font-size) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-faq-plus {
+    flex-shrink: 0 !important;
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 50% !important;
+    background: #fff1f2 !important;
+    color: var(--swp-button-color) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 18px !important;
+    transition: transform 0.15s !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-faq-item.swp-open .swp-faq-plus {
+    transform: rotate(45deg) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-faq-answer {
+    /* Not !important on max-height, the JS below toggles this open/closed
+       via an inline style.maxHeight, and an !important rule here would
+       permanently win over that, which is exactly why clicking the "+" was
+       doing nothing (same class of bug as .swp-play-btn svg above). */
+    max-height: 0;
+    overflow: hidden !important;
+    transition: max-height 0.2s ease !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-faq-answer-inner {
+    padding: 0 0 1.1rem !important;
+    color: var(--swp-muted-text-color) !important;
+    font-size: var(--swp-faq-answer-font-size) !important;
+    line-height: 1.5 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-sticky-bar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 50 !important;
+    background: #fff !important;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08) !important;
+    padding: 0.85rem 1.25rem calc(0.85rem + env(safe-area-inset-bottom, 0px)) !important;
+    text-align: center !important;
+    transform: translateY(100%) !important;
+    transition: transform 0.25s ease !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-sticky-bar.swp-visible {
+    transform: translateY(0) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-sticky-bar .swp-approve-btn {
+    width: 100% !important;
+    max-width: var(--swp-form-max-width) !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-sticky-guarantee {
+    margin: 0.5rem 0 0 !important;
+    font-size: calc(var(--swp-body-text-size) - 5px) !important;
+    color: var(--swp-muted-text-color) !important;
+  }
+
+  /* Preview-only sibling sections default to hidden until JS knows the
+     current mode, deliberately NOT !important, so the inline style this
+     section's script sets (to reveal them once in "preview" mode) can win
+     the cascade. If you're tempted to add !important here to match this
+     file's other rules, don't, it'll break the reveal. */
+  #shopify-section-featured-product,
+  #shopify-section-custom-columns,
+  #shopify-section-icons-with-content {
+    display: none;
+  }
+  /* CHRISTMAS LOOK START 2026-11-17 */
+  /* (note trimmed 12-17) */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas {
+    background:
+      radial-gradient(ellipse 60% 460px at 50% 0%, rgba(232, 150, 160, 0.16), rgba(232, 150, 160, 0) 72%),
+      linear-gradient(to bottom, #fffdf9 0%, #fdf7f2 55%, #fbf1ec 100%) !important;
+    --swp-button-color: #c1121f !important;
+    --swp-button-text-color: #ffffff !important;
+    --swp-step-current-color: #c1121f !important;
+    --swp-step-done-color: #1f6b45 !important;
+    --swp-guarantee-card-border: 1px solid #c1121f !important;
+  }
+
+  /* Content paints above the decoration layers: a positioned element with
+     z-index auto paints after the earlier z-index 0 layers in tree order,
+     and no new stacking context is created, so the fixed sticky bar and
+     popups keep their z-index exactly as before. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-container,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-page-announcement {
+    position: relative !important;
+  }
+
+  /* The main card becomes solid white (it was 80% white) with a soft warm
+     shadow and a thin warm border. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-card {
+    background: #ffffff !important;
+    outline: 1px solid #f0e4da !important;
+    box-shadow: 0 18px 40px -20px rgba(120, 30, 30, 0.28), 0 2px 6px rgba(120, 40, 30, 0.06) !important;
+  }
+
+  /* Elegant serif for the main headings only. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-preview-headline,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-preview-headline *,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-waiting-headline,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-header h1 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-preview-headline,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-waiting-headline {
+    color: #8c1121 !important;
+  }
+
+  /* Small red snowflake before the song title (was a gold star). */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-preview-headline::before {
+    content: "\2744\FE0E\00A0";
+    color: #c1121f;
+    font-size: 0.7em;
+    vertical-align: 0.15em;
+  }
+
+  /* Things sitting directly on the cream background: the generic "Your
+     Song" header (shown outside the waiting/preview states) and this
+     page's announcement bar. Dark red and warm grey, never white. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-header h1 {
+    color: #8c1121 !important;
+    text-shadow: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-header p {
+    color: #57534e !important;
+    text-shadow: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-page-announcement {
+    background: #fdeced !important;
+    color: #8c1121 !important;
+    box-shadow: inset 0 -1px 0 #f3d3d6 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-footer-gradient {
+    display: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-sticky-bar {
+    box-shadow: 0 -4px 18px rgba(120, 30, 30, 0.1) !important;
+  }
+
+  /* BUY NOW (in the card and the sticky bar): rich Christmas red pill,
+     white text, soft red glow, gentle shine every few seconds. Same as the
+     landing page buttons. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-approve-btn {
+    font-weight: 800 !important;
+    transition: filter 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-approve-btn:not(:disabled) {
+    position: relative !important;
+    overflow: hidden !important;
+    background: linear-gradient(180deg, #c1121f 0%, #b01120 50%, #9e0f1b 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid #a50f1c !important;
+    box-shadow: 0 0 0 4px rgba(193, 18, 31, 0.1), 0 12px 28px -10px rgba(158, 15, 27, 0.6), 0 0 26px rgba(193, 18, 31, 0.22) !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-approve-btn:not(:disabled) .swp-cta-label {
+    color: #ffffff !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-approve-btn:hover:not(:disabled) {
+    color: #ffffff !important;
+    filter: brightness(1.07) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 0 0 5px rgba(193, 18, 31, 0.14), 0 16px 34px -10px rgba(158, 15, 27, 0.65), 0 0 34px rgba(193, 18, 31, 0.3) !important;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-approve-btn:not(:disabled)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-20deg);
+    animation: swp-xmas-btn-shine 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes swp-xmas-btn-shine {
+    0%, 70% { left: -60%; }
+    100% { left: 130%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-approve-btn::after { animation: none; display: none; }
+  }
+
+  /* Other filled buttons in the card: red with white text. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-feedback-submit,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-feedback-produce-btn {
+    color: #ffffff !important;
+  }
+
+  /* Disabled buttons: clearly muted grey, not a faded red. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-approve-btn:disabled,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-feedback-submit:disabled,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-feedback-produce-btn:disabled {
+    background: #d6d3d1 !important;
+    color: #ffffff !important;
+    border-color: #d6d3d1 !important;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-feedback-add-detail-btn:disabled {
+    border-color: #d6d3d1 !important;
+    color: #a8a29e !important;
+    opacity: 1 !important;
+  }
+
+  /* Big round play button (inside the white player card): red circle,
+     white icon, soft red glow. The green "new version not played yet"
+     state is left alone. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-play-btn:not(.swp-fix-unplayed) {
+    background: linear-gradient(180deg, #c1121f 0%, #9e0f1b 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 5px rgba(193, 18, 31, 0.1), 0 12px 28px -10px rgba(158, 15, 27, 0.6) !important;
+  }
+
+  /* Progress steps: done steps get a deep green dot with a white check,
+     the current step is Christmas red (both via the variables above). */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-step-done .swp-step-icon {
+    background: #1f6b45 !important;
+    color: #ffffff !important;
+  }
+
+  /* Soft pink tints of the normal look, warmed for this look. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-player-card {
+    outline-color: #f0e4da !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-spinner,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-feedback-spinner-lg {
+    border-color: #f5e6e3 !important;
+    border-top-color: #c1121f !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-progress-track {
+    background: #f5e6e3 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-feedback-textarea {
+    border-color: #f0e4da !important;
+    background: #fffaf7 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-faq-plus,
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-avatar-mini {
+    background: #fdeced !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas .swp-empty-note {
+    color: #8c1121 !important;
+    background: #fdeced !important;
+    border-color: #f1c9cc !important;
+  }
+
+  /* ---------- Decorations (injected by the JS below, Christmas only) ----------
+     All layers are aria-hidden, click-through and overflow hidden, so they
+     never add width, height or sideways scroll. They are first in the
+     root, so the positioned content after them paints on top. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview:not(.is-christmas) .swp-xmas-snow,
+  #SongWaitingPreview-template--30352217506166__waiting-preview:not(.is-christmas) .swp-xmas-top {
+    display: none !important;
+  }
+
+  /* Layer 1: fixed, the falling snowflakes plus one soft tree. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-snow {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-defs {
+    position: absolute !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-tree {
+    position: absolute !important;
+    left: 1.5vw;
+    bottom: -8px;
+    width: clamp(120px, 11vw, 170px) !important;
+    height: auto !important;
+    display: block !important;
+    opacity: 0.85;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flakes {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake {
+    position: absolute;
+    top: -26px;
+    display: block !important;
+    color: #aebfd1;
+    will-change: transform;
+    animation-name: swp-xmas-snow-a;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake--rose {
+    color: #e3b4b8;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake:nth-child(even) {
+    animation-name: swp-xmas-snow-b;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* Slow fall with a gentle side to side sway and a slow turn. */
+  @keyframes swp-xmas-snow-a {
+    0% { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+    25% { transform: translate3d(14px, 24vh, 0) rotate(45deg); }
+    50% { transform: translate3d(0, 52vh, 0) rotate(90deg); }
+    75% { transform: translate3d(-14px, 78vh, 0) rotate(135deg); }
+    100% { transform: translate3d(0, 106vh, 0) rotate(180deg); }
+  }
+
+  @keyframes swp-xmas-snow-b {
+    0% { transform: translate3d(0, -4vh, 0) rotate(0deg); }
+    25% { transform: translate3d(-14px, 24vh, 0) rotate(-45deg); }
+    50% { transform: translate3d(0, 52vh, 0) rotate(-90deg); }
+    75% { transform: translate3d(14px, 78vh, 0) rotate(-135deg); }
+    100% { transform: translate3d(0, 106vh, 0) rotate(-180deg); }
+  }
+
+  /* Layer 2: absolute at the top of the page, hanging baubles near the
+     left and right edges that scroll away with the page. */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-top {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 300px !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    --swp-xmas-len-scale: 1;
+    --swp-xmas-size-scale: 1;
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn {
+    --w: calc(var(--size) * var(--swp-xmas-size-scale));
+    position: absolute;
+    top: -2px;
+    width: var(--w);
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0;
+    animation: swp-xmas-sway var(--dur) ease-in-out var(--delay) infinite alternate;
+  }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn--l { left: var(--x); }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn--r { right: var(--x); }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn-string {
+    display: block !important;
+    width: 1px;
+    height: calc(var(--len) * var(--swp-xmas-len-scale));
+    background: linear-gradient(to bottom, rgba(201, 162, 78, 0.35), rgba(201, 162, 78, 0.9));
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn-bow {
+    position: relative;
+    z-index: 1;
+    display: block !important;
+    flex: none;
+    width: calc(var(--w) * 1.2);
+    height: calc(var(--w) * 0.9);
+    margin-top: calc(var(--w) * -0.29);
+    margin-bottom: calc(var(--w) * -0.49);
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-bauble {
+    display: block !important;
+    flex: none;
+    width: var(--w);
+    height: calc(var(--w) * 1.2);
+    margin-top: -1px;
+    filter: drop-shadow(0 6px 8px rgba(90, 20, 30, 0.14));
+  }
+
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn--red { color: #c1121f; }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn--gold { color: #e2b04a; }
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn--green { color: #1f6b45; }
+
+  @keyframes swp-xmas-sway {
+    0% { transform: rotate(-2.5deg); }
+    100% { transform: rotate(2.5deg); }
+  }
+
+  /* Smaller screens: no tree (it would sit behind the card), one bauble
+     per side. */
+  @media (max-width: 989px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-tree { display: none !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn--inner { display: none !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-top {
+      --swp-xmas-len-scale: 0.7;
+      --swp-xmas-size-scale: 0.8;
+    }
+  }
+
+  /* (note trimmed 12-17) */
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow,
+  #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mtree {
+    display: none !important;
+  }
+  @media (max-width: 749px) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-top {
+      height: 160px !important;
+      --swp-xmas-len-scale: 0.5;
+      --swp-xmas-size-scale: 0.5;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn { display: none !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake:nth-child(6n) { display: none !important; }
+
+    /* Snow: a little stronger (sizes are already 8 to 18px). */
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake { opacity: 0.62 !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake:nth-child(3n+1) { opacity: 0.78 !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake:nth-child(4n) { opacity: 0.5 !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake:nth-child(5n) { opacity: 0.85 !important; }
+
+    /* Trees peeking in from the bottom corners. Each svg shows only part
+       of the tree (cropped viewBox), so nothing sits off screen and no
+       sideways scroll is possible. position: fixed + bottom: 0 keeps them
+       on the visible screen bottom also while the browser bars move. */
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mtree {
+      display: block !important;
+      position: fixed !important;
+      bottom: 0 !important;
+      opacity: 0.42;
+      pointer-events: none !important;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mtree--left {
+      left: 0 !important;
+      width: 70px !important;
+      height: 118px !important;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mtree--right {
+      right: 0 !important;
+      width: 59px !important;
+      height: 100px !important;
+    }
+
+    /* While the sticky BUY NOW bar is up, the trees stand on top of it
+       instead of hiding behind it. */
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mtree { transition: transform 0.25s ease !important; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas:has(.swp-sticky-bar.swp-visible) .swp-xmas-mtree { transform: translateY(-84px) !important; }
+
+    body:has(#SongWaitingPreview-template--30352217506166__waiting-preview.is-christmas) .shopify-section-group-footer-group {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Ornament row, full screen width. */
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow {
+      display: block !important;
+      position: relative !important;
+      width: 100vw !important;
+      height: 66px !important;
+      margin: -0.75rem 0 0 calc(50% - 50vw) !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+    }
+    /* With the announcement bar showing, the row starts right at its
+       bottom edge (its bottom margin and this negative margin cancel). */
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-page-announcement:not([style*="display: none"]) + .swp-xmas-mrow {
+      margin-top: calc(-1 * var(--swp-section-spacing)) !important;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow-orn {
+      position: absolute;
+      top: 0;
+      left: var(--x);
+      width: var(--size);
+      margin-left: calc(var(--size) / -2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: 50% 0;
+      animation: swp-xmas-mrow-sway var(--dur) ease-in-out var(--delay) infinite alternate;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow-string {
+      display: block;
+      flex: none;
+      width: 1px;
+      height: var(--len);
+      background: linear-gradient(to bottom, rgba(201, 162, 78, 0.35), rgba(201, 162, 78, 0.9));
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow-bauble {
+      display: block;
+      flex: none;
+      width: var(--size);
+      height: calc(var(--size) * 1.2);
+      margin-top: -1px;
+      filter: drop-shadow(0 3px 4px rgba(90, 20, 30, 0.16));
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow-star {
+      display: block;
+      flex: none;
+      width: var(--size);
+      height: var(--size);
+      margin-top: -1px;
+      color: #e2b04a;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow-orn--red { color: #c1121f; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow-orn--gold { color: #e2b04a; }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow-orn--green { color: #1f6b45; }
+    @keyframes swp-xmas-mrow-sway {
+      0% { transform: rotate(-4deg); }
+      100% { transform: rotate(4deg); }
+    }
+  }
+  @media (max-width: 749px) and (prefers-reduced-motion: reduce) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-mrow-orn {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+
+  /* Reduced motion: no falling, no swaying, the flakes just sit scattered. */
+  @media (prefers-reduced-motion: reduce) {
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-flake {
+      animation: none !important;
+      transform: translate3d(0, var(--swp-xmas-flake-y), 0) !important;
+    }
+    #SongWaitingPreview-template--30352217506166__waiting-preview .swp-xmas-orn {
+      animation: none !important;
+      transform: none !important;
+    }
+  }
+  /* CHRISTMAS LOOK END */</style><div id="SongWaitingPreview-template--30352217506166__waiting-preview" class="swp-wrapper" style="
+    --swp-heading-font-size: 40px;
+    --swp-body-text-size: 18px;
+    --swp-text-color: #1c1917;
+    --swp-muted-text-color: #57534e;
+    --swp-button-color: #f43f5e;
+    --swp-button-text-color: #ffffff;
+    --swp-form-max-width: 640px;
+    --swp-section-spacing: 64px;
+    --swp-card-padding: 48px;
+    --swp-popup-corner-radius: 24px;
+    --swp-step-done-color: #22c55e;
+    --swp-step-current-color: #f43f5e;
+    --swp-step-upcoming-color: #9ca3af;
+    --swp-step-size: 34px;
+    --swp-step-label-spacing: 6px;
+    --swp-step-label-font-size: 13px;
+    --swp-next-card-bg: #ffffff;
+    --swp-next-card-border: 3px solid #ffe4e6;--swp-next-card-shadow: 0 4px 22px rgba(0, 0, 0, 0.2);
+    --swp-guarantee-card-bg: #fffbea;
+    --swp-guarantee-card-border: 1px solid #f43f5e;
+    --swp-guarantee-card-shadow: 0 4px 6px rgba(0, 0, 0, 0.13);
+    --swp-next-heading-padding-bottom: 20px;
+    --swp-social-proof-bg: #ffffff;
+    --swp-social-proof-radius: 20px;
+    --swp-social-proof-avatar-size: 40px;
+    --swp-social-proof-avatar-size-mobile: 34px;
+    --swp-social-proof-count-font-size: 20px;
+    --swp-social-proof-count-font-size-mobile: 17px;
+    --swp-social-proof-quote-font-size: 15px;
+    --swp-social-proof-quote-font-size-mobile: 13px;
+    --swp-social-proof-padding: 24px;
+    --swp-social-proof-padding-mobile: 18px;--swp-social-proof-shadow: 0 4px 3px rgba(0, 0, 0, 0.2);
+    --swp-discount-bg: #E4FBCC;
+    --swp-discount-text: #000000;
+    --swp-discount-border: 1px solid #000000;
+    --swp-discount-radius: 20px;
+    --swp-discount-heading-font-size: 24px;
+    --swp-discount-body-font-size: 15px;
+    --swp-discount-mark-bg: #ff0031;
+    --swp-discount-mark-text: #ffffff;
+    --swp-discount-mark-padding: 1px 6px;
+    --swp-comparison-cell-padding: 8px 5px;
+    --swp-comparison-cell-padding-mobile: 8px 5px;
+    --swp-comparison-text-size: 14px;
+    --swp-comparison-text-size-mobile: 12px;
+    --swp-comparison-text-align: center;
+    --swp-comparison-align-items: center;
+    --swp-comparison-justify: center;--swp-guarantee-card-size: 1.0;
+    --swp-guarantee-card-radius: 20px;
+    --swp-guarantee-card-padding-v: 0px;
+    --swp-guarantee-card-padding-h: 0px;
+    --swp-trust-checks-weight: 700;--swp-cta-button-size-desktop: 1.0;
+    --swp-cta-button-size-mobile: 1.0;--swp-heading-spacing: 1.0;--swp-song-ready-green: #166534;
+    --swp-preview-headline-padding-top: 12px;
+    --swp-preview-headline-padding-bottom: 12px;
+    --swp-preview-headline-padding-top-mobile: 8px;
+    --swp-preview-headline-padding-bottom-mobile: 8px;
+    --swp-box-spacing: 1.0;
+    --swp-divider-spacing: 0px;
+    --swp-offer-to-delivery-spacing: 16px;
+    --swp-next-card-radius: 20px;
+    --swp-faq-question-font-size: 17px;
+    --swp-faq-answer-font-size: 15px;
+    --swp-reviews-heading-font-size: 26px;
+    --swp-next-heading-font-size: 26px;
+    --swp-tier-label-font-size: 16px;
+  ">
+  <div class="swp-page-announcement" data-waiting-enable="true" data-waiting-text="Your song is being made right now" data-waiting-bg="#f43f5e" data-waiting-color="#ffffff" data-preview-enable="true" data-preview-text="Your preview is ready to listen" data-preview-bg="#f43f5e" data-preview-color="#ffffff" style="display: block; background: rgb(244, 63, 94); color: rgb(255, 255, 255);">Your song is being made right now</div><div class="swp-container">
+    <div class="swp-header">
+      <span class="swp-icon">🎵</span>
+      <h1>Your Song</h1>
+    </div>
+
+    <div class="swp-card">
+
+      <div class="swp-state" data-swp-state="missing-order">
+        <h2 class="swp-state-heading">We couldn't find your order</h2>
+        <p class="swp-body-text">This link is missing some information. Please start from the beginning.</p>
+        <a class="swp-link" href="/">Back to the product page</a>
+      </div>
+
+      <!-- 2026-11-02: shown only until this page load's first status check
+           answers, so a returning visitor whose preview is already ready
+           goes straight from this to the preview, never flashing the
+           waiting video first. See the setState('loading') call at the
+           bottom of the script. -->
+      <div class="swp-state swp-loading-state" data-swp-state="loading" aria-live="polite">
+        <div class="swp-spinner"></div>
+        <p class="swp-body-text">Loading your song</p>
+      </div>
+
+      <div class="swp-state active" data-swp-state="waiting">
+        <h1 class="swp-waiting-headline">Your words are becoming a song</h1><p class="swp-video-intro">Watch this video while we're recording a preview.</p>
+          <div class="swp-waiting-video-card"><video class="swp-waiting-video" playsinline="" preload="auto" poster="/videos/hero.jpg"><source src="/videos/hero.mp4" type="video/mp4"></video><span class="swp-video-timer">4:58</span>
+            <div class="swp-video-controls">
+              <button type="button" class="swp-video-playpause-toggle" aria-label="Play or pause video">
+                <svg class="swp-video-play-icon" viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><path d="M4 2.5l10 5.5-10 5.5V2.5z"></path></svg>
+                <svg class="swp-video-pause-icon" viewBox="0 0 16 16" fill="#fff" aria-hidden="true" style="display:none;"><rect x="3" y="2" width="4" height="12" rx="1"></rect><rect x="9" y="2" width="4" height="12" rx="1"></rect></svg>
+              </button>
+            </div>
+            <!-- 2026-08-12: replaces the old autoplay-then-fallback approach.
+                 Mobile browsers (iOS Safari especially) block audio from
+                 autoplaying at all unless playback starts from a direct tap
+                , no JS trick gets around that, it's a platform policy. The
+                 old code tried unmuted autoplay first and only fell back to
+                 a small "Tap for sound" pill if that got silently blocked,
+                 which is what caused it to open muted with no obvious way
+                 to know sound was even available. This button is now the
+                 ONLY way playback starts (see the video setup block in the
+                 script below, there's no more automatic play() call on
+                 load), so the very first user action IS the tap that
+                 unlocks sound, guaranteeing audio starts immediately when
+                 tapped. To revert: restore the old .swp-video-tap-for-sound
+                 pill and the autoplay-with-fallback logic (see git history
+                 for this file from before 2026-08-12), and remove this
+                 button + the swp-video-tap-to-start CSS. -->
+            <button type="button" class="swp-video-tap-to-start" aria-label="Play video with sound">
+              <span class="swp-video-tap-to-start-icon">
+                <svg viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><path d="M4 2.5l10 5.5-10 5.5V2.5z"></path></svg>
+              </span>
+              <span class="swp-video-tap-to-start-label">Tap to play with sound</span>
+            </button>
+          </div><!-- 2026-08-12: progress section now sits directly under the video
+             (was above it, briefly; before that it was at the very bottom).
+             To revert: move this block back above the video, before the
+             has_waiting_video assign. -->
+        <!-- 2026-08-13: once the timer finishes, this whole section hides
+             and .swp-ready-banner below takes its place instead of just
+             swapping the caption text in place, so "Composing... 100%"
+             doesn't linger awkwardly next to a "ready" message. To revert:
+             delete swp-ready-banner (markup + CSS) and change
+             tickVideoTimer()'s completion branch back to setting
+             countdownEl.textContent directly. -->
+        <div class="swp-progress-section">
+          <div class="swp-progress-label-row">
+            <span class="swp-progress-label">Composing…</span>
+            <span class="swp-progress-percent">3%</span>
+          </div>
+          <div class="swp-progress-track">
+            <div class="swp-progress-fill" style="width: 2.52858%;"></div>
+          </div></div>
+        <p class="swp-ready-banner">Your preview is ready below 👇</p>
+        <!-- 2026-09-08: honest fallback for the real minority of orders
+             where the song genuinely isn't ready yet when the video's own
+             countdown finishes - shown instead of swp-ready-banner above in
+             that case (see tickVideoTimer/showAlmostReadyState in the
+             script), never claims "ready" since it isn't yet. Automatically
+             hidden the moment the real reveal happens. -->
+        <p class="swp-almost-ready-banner">Almost there, just a few more seconds.</p>
+        <!-- 2026-09-10: shown the instant a real Suno generation failure is
+             detected and automatically retried (see retryInProgress in
+             /api/preview/status) - fires immediately, even if the retry
+             resolves within seconds, per explicit instruction: better to
+             flash this briefly and unnecessarily than leave someone
+             waiting with no explanation. Independent of the banners
+             above, can show alongside either one. -->
+        <p class="swp-retry-banner">We're doing some quick updates to the site right now, sorry for the hiccup. Your preview will be emailed to you the moment it's ready, feel free to close this page.</p></div>
+
+      <div class="swp-state" data-swp-state="preview">
+        <!-- 2026-09-05: real bug fix - the "Your preview is ready below" banner
+             (.swp-ready-banner above, in the waiting state's markup) only ever
+             gets shown by revealPreviewBelowWaiting()/tickVideoTimer(), both
+             part of the video-driven waiting-to-preview transition. A visitor
+             opening a personalized link later (reminder/win-back email, or
+             just reopening the same link) whose order was ALREADY
+             PREVIEW_READY on this page's very first poll skips that whole
+             transition entirely (see the isFirstPoll branch below) and goes
+             straight to setState('preview') - so they never saw any version
+             of this banner at all. This is a second instance of the same
+             banner, living in the preview state's own markup so it doesn't
+             depend on the waiting state ever having been active, shown only
+             for that direct-arrival case (see the isFirstPoll branch below),
+             not duplicated on top of the video-transition path where the
+             other one already did its job. -->
+        <p class="swp-ready-banner swp-returning-ready-banner">Your preview is ready below 👇</p>
+        <h1 class="swp-preview-headline"><span class="swp-song-title-name"></span>’s Cherished Melody</h1>
+
+        <div class="swp-player-card">
+          <div class="swp-play-btn-wrap">
+            <div class="swp-play-btn-glow"></div>
+            <button type="button" class="swp-play-btn" aria-label="Play preview">
+              <svg class="swp-icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5l10 5.5-10 5.5V2.5z"></path></svg>
+              <svg class="swp-icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display:none;"><rect x="3" y="2" width="4" height="12" rx="1"></rect><rect x="9" y="2" width="4" height="12" rx="1"></rect></svg>
+            </button>
+          </div>
+          <p class="swp-play-status-label">Tap to play</p>
+
+          <div class="swp-waveform"><div class="swp-waveform-bar" style="height: 22%;"></div><div class="swp-waveform-bar" style="height: 35%;"></div><div class="swp-waveform-bar" style="height: 48%;"></div><div class="swp-waveform-bar" style="height: 30%;"></div><div class="swp-waveform-bar" style="height: 55%;"></div><div class="swp-waveform-bar" style="height: 40%;"></div><div class="swp-waveform-bar" style="height: 62%;"></div><div class="swp-waveform-bar" style="height: 38%;"></div><div class="swp-waveform-bar" style="height: 50%;"></div><div class="swp-waveform-bar" style="height: 28%;"></div><div class="swp-waveform-bar" style="height: 45%;"></div><div class="swp-waveform-bar" style="height: 60%;"></div><div class="swp-waveform-bar" style="height: 33%;"></div><div class="swp-waveform-bar" style="height: 52%;"></div><div class="swp-waveform-bar" style="height: 42%;"></div><div class="swp-waveform-bar" style="height: 58%;"></div><div class="swp-waveform-bar" style="height: 25%;"></div><div class="swp-waveform-bar" style="height: 48%;"></div><div class="swp-waveform-bar" style="height: 36%;"></div><div class="swp-waveform-bar" style="height: 55%;"></div><div class="swp-waveform-bar" style="height: 30%;"></div><div class="swp-waveform-bar" style="height: 44%;"></div><div class="swp-waveform-bar" style="height: 62%;"></div><div class="swp-waveform-bar" style="height: 38%;"></div><div class="swp-waveform-bar" style="height: 50%;"></div><div class="swp-waveform-bar" style="height: 27%;"></div><div class="swp-waveform-bar" style="height: 46%;"></div><div class="swp-waveform-bar" style="height: 58%;"></div><div class="swp-waveform-bar" style="height: 34%;"></div><div class="swp-waveform-bar" style="height: 53%;"></div><div class="swp-waveform-bar" style="height: 41%;"></div><div class="swp-waveform-bar" style="height: 60%;"></div><div class="swp-waveform-bar" style="height: 29%;"></div><div class="swp-waveform-bar" style="height: 47%;"></div><div class="swp-waveform-bar" style="height: 37%;"></div><div class="swp-waveform-bar" style="height: 56%;"></div><div class="swp-waveform-bar" style="height: 32%;"></div><div class="swp-waveform-bar" style="height: 49%;"></div><div class="swp-waveform-bar" style="height: 63%;"></div><div class="swp-waveform-bar" style="height: 40%;"></div><div class="swp-waveform-bar" style="height: 54%;"></div><div class="swp-waveform-bar" style="height: 26%;"></div><div class="swp-waveform-bar" style="height: 45%;"></div><div class="swp-waveform-bar" style="height: 59%;"></div><div class="swp-waveform-bar" style="height: 35%;"></div><div class="swp-waveform-bar" style="height: 51%;"></div><div class="swp-waveform-bar" style="height: 43%;"></div><div class="swp-waveform-bar" style="height: 57%;"></div><div class="swp-waveform-bar" style="height: 31%;"></div><div class="swp-waveform-bar" style="height: 48%;"></div></div>
+          <div class="swp-time-row">
+            <span class="swp-time-current">0:00</span>
+            <span class="swp-time-total">–:–– preview</span>
+          </div>
+
+          <audio class="swp-audio" preload="none"></audio>
+        </div>
+
+        <!-- 2026-09-05: real bug fix - this box used to sit AFTER the
+             feedback box below. The feedback box only becomes visible once
+             someone presses play (see the 'play' listener below), and its
+             real, sizeable content pushed everything after it down the
+             page - on a short/mobile viewport that was enough to shift
+             this box into the exact screen position .swp-sticky-bar (fixed
+             to the bottom of the viewport) occupies, so it rendered
+             correctly in the DOM but was visually painted over and
+             invisible the moment someone actually pressed play. Moved
+             ahead of the feedback box so its own position in the page
+             never depends on whether that box is showing. -->
+        <!-- 2026-08-28: new, per request - only revealed once the visitor has
+             actually pressed play at least once (see the 'play' listener
+             below), so it targets people who genuinely heard the song and
+             still didn't buy, not everyone who lands on the page. Purely a
+             capture + alert mechanism: saves the note and emails the
+             business owner, nothing regenerates automatically. Styled as a
+             real text-message thread (per request, 2026-08-28 second pass)
+             rather than a plain form, so it reads as writing to an actual
+             person, not filling out a field. -->
+        <div class="swp-feedback-box">
+          <div class="swp-feedback-content">
+            <div class="swp-feedback-header">
+              <img class="swp-feedback-avatar" src="/images/support.svg" alt="" width="38" height="38" loading="lazy">
+              <div>
+                <div class="swp-feedback-name">Cherished Melodies</div>
+                <div class="swp-feedback-role">Customer Support</div>
+              </div>
+            </div>
+            <div class="swp-feedback-bubbles">
+              <div class="swp-feedback-bubble-row in"><div class="swp-feedback-bubble in swp-feedback-intro-main">Something you'd like changed? 💬</div></div>
+              <div class="swp-feedback-bubble-row in"><div class="swp-feedback-bubble in swp-feedback-intro-sub">You get one free change, so list everything you'd like updated in one message and I'll fix it all at once and update the free preview on this page.</div></div>
+            </div><!-- 2026-10-06: Maya box v2 confirm gate, shown after a
+                   message is sent - see poll()/the submit handler in the
+                   script below for the logic gated on it. -->
+              <div class="swp-feedback-confirm-gate">
+                <p class="swp-feedback-confirm-text">Is that everything you'd like changed, or is there more? You only have one regeneration for this song, so it's best to list everything before we produce the new version.</p>
+                <div class="swp-feedback-confirm-buttons">
+                  <button type="button" class="swp-feedback-add-detail-btn">Add more</button>
+                  <button type="button" class="swp-feedback-produce-btn">Apply changes</button>
+                </div>
+              </div></div><!-- 2026-10-06: Maya box v2 - full-box overlay while a fix is in
+                 flight (blurs .swp-feedback-content behind it via JS), and
+                 the clean "done" state that replaces the conversation
+                 history once a fix completes - per direct feedback, the old
+                 back-and-forth shouldn't still be visible once there's a
+                 finished result, just the result and the toggle button.
+                 Compose (below) is intentionally OUTSIDE .swp-feedback-content
+                 and never hidden by the done-state - per explicit
+                 instruction, there must always be a way to reach Maya for
+                 anything else, even after the one regeneration is used. -->
+            <div class="swp-feedback-loading-state">
+              <span class="swp-feedback-spinner-lg" aria-hidden="true"></span>
+              <p class="swp-feedback-loading-text">Regenerating your song now<br>This usually takes 1-3 minutes</p>
+            </div>
+            <div class="swp-feedback-done-state">
+              <span class="swp-feedback-done-icon" aria-hidden="true">✓</span>
+              <p class="swp-feedback-done-text"><span class="swp-feedback-done-main">Showing your previous version.</span> <span class="swp-feedback-done-sub">Press play above!</span></p>
+              <button type="button" class="swp-feedback-undo-btn">Go back to the corrected version</button>
+            </div><div class="swp-feedback-compose">
+            <textarea class="swp-feedback-textarea" maxlength="1000" rows="1" placeholder="Type here…"></textarea>
+            <!-- 2026-08-28: real bug found while testing - a missing order
+                 id (e.g. viewing this section in the editor's own preview,
+                 not a real customer's link) or a failed request used to
+                 leave the button doing nothing with no visible sign
+                 anything went wrong. Always show something now. -->
+            <!-- 2026-08-28: was an arrow icon, per request now a text label
+                 so it reads clearly as "send this" instead of relying on an
+                 icon alone. -->
+            <button type="button" class="swp-feedback-submit">Send</button>
+          </div>
+          <p class="swp-feedback-error"></p>
+        </div><div class="swp-discount-banner swp-discount-banner-flat">
+            <p class="swp-discount-heading">🔒 Exclusive Offer</p>
+            <p class="swp-discount-body"><mark>$200 OFF</mark> Your Song. This special discount is only available during checkout and disappears once you leave this page.</p>
+          </div><h2 class="swp-delivery-heading">Choose your delivery speed</h2><label class="swp-tier-option swp-tier-xmas" data-tier="christmas30">
+          <input type="radio" name="swp-delivery-tier-template--30352217506166__waiting-preview" value="christmas30"><span class="swp-xmas-ribbon">🎄 Christmas exclusive</span><span class="swp-tier-label">Ready in 30 minutes<span class="swp-tier-sub">Last-minute Christmas gift</span></span>
+          <span class="swp-tier-prices"><span class="swp-tier-price-now">$98</span></span>
+        </label>
+
+        <label class="swp-tier-option swp-selected" data-tier="rush">
+          <input type="radio" name="swp-delivery-tier-template--30352217506166__waiting-preview" value="rush" checked="">
+          <span class="swp-tier-label">1-Day Delivery<span class="swp-tier-badge">Most chosen</span></span>
+          <span class="swp-tier-prices">
+            <span class="swp-tier-price-was">$269</span>
+            <span class="swp-tier-price-now">$69</span>
+            <span class="swp-tier-save">SAVE $200</span>
+          </span>
+        </label>
+
+        <label class="swp-tier-option" data-tier="standard">
+          <input type="radio" name="swp-delivery-tier-template--30352217506166__waiting-preview" value="standard">
+          <span class="swp-tier-label">72-Hour Delivery</span>
+          <span class="swp-tier-prices">
+            <span class="swp-tier-price-was">$109</span>
+            <span class="swp-tier-price-now">$39</span>
+            <span class="swp-tier-save">SAVE $70</span>
+          </span>
+        </label><div class="swp-addons-divider"><span class="swp-addons-divider-line"></span><span class="swp-addons-divider-label">Add to your song</span><span class="swp-addons-divider-line"></span></div><label class="swp-addon-option">
+          <input type="checkbox" class="swp-addon-checkbox" checked="">
+          <span class="swp-addon-text">
+            <span class="swp-addon-title-row">
+              <span>Keep lyrics forever</span>
+              <span class="swp-addon-price swp-addon-price-pdf">+$9</span>
+            </span>
+            <p class="swp-addon-desc">A printable PDF with their lyrics. Save it, print it, or frame it.</p>
+          </span>
+        </label>
+
+        <label class="swp-addon-option">
+          <input type="checkbox" class="swp-second-version-checkbox">
+          <span class="swp-addon-text">
+            <span class="swp-addon-title-row">
+              <span>Second version</span>
+              <span class="swp-addon-price swp-addon-price-second-version">+$19</span>
+            </span>
+            <p class="swp-addon-desc">One more version of your song, a bit different. You get 2 to choose from.</p>
+          </span>
+        </label>
+
+        <div class="swp-total-price-row">
+          <span class="swp-total-price-label">Total</span>
+          <span class="swp-total-price-value">$78</span>
+        </div>
+
+        <p class="swp-error-box"></p>
+
+        <button type="button" class="swp-approve-btn"><span class="swp-cta-label">BUY NOW — $78</span></button>
+
+        <div class="swp-trust-checks">
+          <span>✓ Free revisions</span>
+          <span>✓ Yours forever</span>
+        </div>
+
+        <div class="swp-guarantee-card">
+          <p class="swp-guarantee-title"><span class="swp-guarantee-icon">🛡️</span> 100% Money-Back Guarantee</p>
+          <p class="swp-guarantee-text">Not happy? You get free revisions to make it right. If we still can't fix a mistake in your song, you get 100% of your money back. Conditions apply.</p>
+        </div><button type="button" class="swp-back-to-offer-btn">↑ Back to the offer</button>
+          <h2 class="swp-faq-heading">Questions</h2>
+          <p class="swp-faq-sub">Everything you're wondering, answered</p><div class="swp-faq-item">
+                <button type="button" class="swp-faq-question">
+                  <span>What makes Cherished Melodies different?</span>
+                  <span class="swp-faq-plus">+</span>
+                </button>
+                <div class="swp-faq-answer">
+                  <div class="swp-faq-answer-inner">We don't use templates. You tell us a story, about a person, a memory, a special moment, and we turn it into a brand new song, made just for that story. There's no copy-paste here, your song is one of a kind.</div>
+                </div>
+              </div><div class="swp-faq-item">
+                <button type="button" class="swp-faq-question">
+                  <span>What's included in the price?</span>
+                  <span class="swp-faq-plus">+</span>
+                </button>
+                <div class="swp-faq-answer">
+                  <div class="swp-faq-answer-inner">One-time payment, no subscriptions or hidden fees. Every song includes free revisions and a 100% money-back guarantee. Conditions apply, see our refund policy.</div>
+                </div>
+              </div><div class="swp-faq-item">
+                <button type="button" class="swp-faq-question">
+                  <span>How fast will I get my full song?</span>
+                  <span class="swp-faq-plus">+</span>
+                </button>
+                <div class="swp-faq-answer">
+                  <div class="swp-faq-answer-inner">Choose 1-Day or 72-Hour delivery at checkout. The 1-Day option usually arrives within 18 hours (never later than 24); the 72-Hour option usually arrives within 60 hours (never later than 72).</div>
+                </div>
+              </div><div class="swp-faq-item">
+                <button type="button" class="swp-faq-question">
+                  <span>What if I'm not happy with it?</span>
+                  <span class="swp-faq-plus">+</span>
+                </button>
+                <div class="swp-faq-answer">
+                  <div class="swp-faq-answer-inner">You get free revisions to make it just right. You make them yourself on your song page within 7 days of delivery. If we still can't fix a mistake in your song, you get 100% of your money back. Conditions apply, see our refund policy.</div>
+                </div>
+              </div><div class="swp-faq-item">
+                <button type="button" class="swp-faq-question">
+                  <span>How do I get my song?</span>
+                  <span class="swp-faq-plus">+</span>
+                </button>
+                <div class="swp-faq-answer">
+                  <div class="swp-faq-answer-inner">We'll email you a private link to a page where you can listen and download. It's playable there for 30 days, so be sure to download your song within that window to keep it forever.</div>
+                </div>
+              </div><div class="swp-faq-item">
+                <button type="button" class="swp-faq-question">
+                  <span>Is my song private?</span>
+                  <span class="swp-faq-plus">+</span>
+                </button>
+                <div class="swp-faq-answer">
+                  <div class="swp-faq-answer-inner">Yes. We take your privacy seriously. Your story and your song belong only to you.</div>
+                </div>
+              </div><div class="swp-faq-item">
+                <button type="button" class="swp-faq-question">
+                  <span>I can't find my song in my email, what do I do?</span>
+                  <span class="swp-faq-plus">+</span>
+                </button>
+                <div class="swp-faq-answer">
+                  <div class="swp-faq-answer-inner">Check your spam or promotions folder first, sometimes emails hide there! Still can't find it? Email us at hello@cherishedmelodies.com and we'll help you right away.</div>
+                </div>
+              </div><div class="swp-faq-item">
+                <button type="button" class="swp-faq-question">
+                  <span>What happens if I don't unlock the full song right now?</span>
+                  <span class="swp-faq-plus">+</span>
+                </button>
+                <div class="swp-faq-answer">
+                  <div class="swp-faq-answer-inner">Your preview link stays valid for a limited time, but the preview-unlocked discount shown here is only available from this page.</div>
+                </div>
+              </div></div>
+
+      <div class="swp-state" data-swp-state="failed">
+        <h2 class="swp-state-heading">Something went wrong</h2>
+        <p class="swp-body-text">We ran into a problem generating this song. Please contact us and we'll sort it out.</p>
+      </div>
+
+      <div class="swp-state" data-swp-state="already-processed">
+        <h2 class="swp-state-heading">You're all set!</h2>
+        <p class="swp-body-text">Check your email for the finished song.</p>
+      </div>
+
+      <!-- 2026-09-11: real bug fix - PAID_AWAITING_DELIVERY/DELIVERING
+           (paid, full song not sent yet) previously fell through to the
+           default "waiting" state, showing the waiting video/countdown
+           forever with no resolution to a customer revisiting this link
+           after purchase (real incident). Deliberately its own message,
+           not the "already-processed" one above, since that promises an
+           email that doesn't exist yet for this order - see project notes. -->
+      <div class="swp-state" data-swp-state="processing-delivery">
+        <h2 class="swp-state-heading">We're processing your order!</h2>
+        <p class="swp-body-text">Your finished song will be delivered to your email at the delivery time you chose.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="swp-sticky-bar">
+    <button type="button" class="swp-approve-btn swp-approve-btn-sticky"><span class="swp-cta-label">BUY NOW — $78</span></button>
+    <p class="swp-sticky-guarantee">🛡️ 100% money-back guarantee</p>
+  </div>
+</div>
+
+
+
+
+</div>

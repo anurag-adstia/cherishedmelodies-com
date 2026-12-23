@@ -5,6 +5,7 @@ import type { SongStatus, SongWithRelations } from "../../lib/models.js";
 import { db, deleteSongCascade, loadSong, withRelations } from "../../lib/store.js";
 import { storageProvider } from "../../providers/storage/index.js";
 import type { SongFormInput } from "../../shared/types.js";
+import { isPreviewLocked } from "../funnel/funnel.service.js";
 
 const EDITABLE: SongStatus[] = ["DRAFT", "LYRICS_GENERATED", "AWAITING_PAYMENT", "FAILED", "COMPLETED"];
 const BUSY: SongStatus[] = ["QUEUED", "GENERATING"];
@@ -61,6 +62,7 @@ export async function deleteSong(userId: string, songId: string): Promise<void> 
 export function setSharing(userId: string, songId: string, enabled: boolean): string | null {
   const song = getOwnedSong(userId, songId);
   if (enabled && song.status !== "COMPLETED") throw unprocessable("Only completed songs can be shared");
+  if (enabled && isPreviewLocked(song)) throw unprocessable("Order the song to share it");
   const shareToken = enabled ? (song.shareToken ?? randomBytes(18).toString("base64url")) : null;
   db.songs.update(songId, { shareToken });
   return shareToken;
@@ -72,6 +74,7 @@ export function latestAudio(song: SongWithRelations) {
 
 export async function downloadUrl(userId: string, songId: string): Promise<{ url: string; mimeType: string; expiresAt: string }> {
   const song = getOwnedSong(userId, songId);
+  if (isPreviewLocked(song)) throw unprocessable("Order the song to download it");
   const audio = latestAudio(song);
   if (!audio) throw notFound("Audio");
   const safeTitle = (song.title ?? `song-for-${song.recipientName}`).replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() || "song";

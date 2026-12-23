@@ -1,10 +1,10 @@
-import { randomBytes } from "node:crypto";
 import { env } from "../../config/env.js";
 import { GenerationError } from "../../lib/errors.js";
 import { logger } from "../../lib/logger.js";
 import type { GenerationStage } from "../../lib/models.js";
 import { db, loadSong } from "../../lib/store.js";
 import { sendEmail } from "../../providers/email/index.js";
+import { songPagePath } from "../funnel/funnel.service.js";
 import { musicProvider } from "../../providers/music/index.js";
 import { storageProvider } from "../../providers/storage/index.js";
 import { DURATION_SECONDS } from "../../shared/plans.js";
@@ -93,19 +93,27 @@ export async function processGeneration(jobId: string, attempt: number, maxAttem
 
     logger.info({ jobId, songId: song.id, provider: provider.name, bytes: stored.sizeBytes, key: stored.key }, "Song generated");
     if (user) {
-      // Funnel songs: a private link to the funnel's preview page that works on any device
-      // (the public share view, which never shows the personal story).
-      let where = "from your account";
-      if (song.returnPath) {
-        const shareToken = song.shareToken ?? randomBytes(18).toString("base64url");
-        if (!song.shareToken) db.songs.update(song.id, { shareToken });
-        where = `here: ${env.API_PUBLIC_URL}${song.returnPath}?share=${shareToken}`;
+      const fresh = db.songs.get(song.id) ?? song;
+      if (fresh.returnPath) {
+        // Funnel songs: before purchase, the preview page; after, the bought song's page (second version).
+        const paid = Boolean(fresh.funnel?.order?.paidAt);
+        const link = paid
+          ? `${env.API_PUBLIC_URL}${songPagePath(fresh)}?songOrderId=${song.id}`
+          : `${env.API_PUBLIC_URL}${fresh.returnPath}?songOrderId=${song.id}`;
+        void sendEmail({
+          to: song.contactEmail || user.email,
+          subject: paid ? `Your second version for ${song.recipientName} is ready` : `Your preview for ${song.recipientName} is ready`,
+          text: paid
+            ? `Hi ${user.name},\n\nYour second version of "${song.title ?? "your song"}" is ready. Listen and download it here: ${link}\n\nCherished Melodies`
+            : `Hi ${user.name},\n\nYour free preview of "${song.title ?? "your song"}" is ready. Listen to it here: ${link}\n\nCherished Melodies`,
+        });
+      } else {
+        void sendEmail({
+          to: song.contactEmail || user.email,
+          subject: `Your song for ${song.recipientName} is ready`,
+          text: `Hi ${user.name},\n\n"${song.title ?? "Your song"}" is ready. Listen and download it from your account.\n\nCherished Melodies`,
+        });
       }
-      void sendEmail({
-        to: song.contactEmail || user.email,
-        subject: `Your song for ${song.recipientName} is ready`,
-        text: `Hi ${user.name},\n\n"${song.title ?? "Your song"}" is ready. Listen and download it ${where}\n\nEnjoy,\nCherished Melodies`,
-      });
     }
   } catch (error) {
     if (error instanceof GenerationError) {

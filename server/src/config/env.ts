@@ -39,6 +39,18 @@ const schema = z.object({
   ELEVENLABS_MUSIC_MODEL: z.enum(["music_v1", "music_v2", "music_v2_5"]).default("music_v1"),
   ELEVENLABS_TIMEOUT_MS: z.coerce.number().int().positive().default(240_000),
 
+  // Funnel checkout (song preview page). mock = a test checkout that marks the order paid at once.
+  CHECKOUT_PROVIDER: z.enum(["mock", "stripe"]).default("mock"),
+  STRIPE_SECRET_KEY: z.string().optional(),
+  STRIPE_WEBHOOK_SECRET: z.string().optional(),
+  /** Seconds of the song the free preview plays. */
+  PREVIEW_SECONDS: z.coerce.number().int().min(10).default(90),
+  /** The "Ready in 30 minutes" Christmas option shows until this time. */
+  CHRISTMAS30_UNTIL: z.string().default("2026-12-25T05:00:00Z"),
+  /** Popup sign-ups get this discount at checkout (matched by email). */
+  WELCOME_DISCOUNT_PERCENT: z.coerce.number().int().min(0).max(90).default(10),
+  WELCOME_DISCOUNT_CODE: z.string().default("WELCOME10"),
+
   PAYMENT_PROVIDER: z.enum(["mock", "razorpay"]).default("mock"),
   RAZORPAY_KEY_ID: z.string().optional(),
   RAZORPAY_KEY_SECRET: z.string().optional(),
@@ -71,6 +83,8 @@ export function assertProviderConfig(): void {
   if (env.PAYMENT_PROVIDER === "razorpay" && (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET || !env.RAZORPAY_WEBHOOK_SECRET)) {
     problems.push("RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET and RAZORPAY_WEBHOOK_SECRET are required for PAYMENT_PROVIDER=razorpay");
   }
+  if (env.CHECKOUT_PROVIDER === "stripe" && !env.STRIPE_SECRET_KEY) problems.push("STRIPE_SECRET_KEY is required for CHECKOUT_PROVIDER=stripe");
+  if (isProd && env.CHECKOUT_PROVIDER === "mock" && env.MUSIC_PROVIDER !== "mock") problems.push("CHECKOUT_PROVIDER=mock would give real songs away free in production");
   if (env.EMAIL_DRIVER === "resend" && !env.RESEND_API_KEY) problems.push("RESEND_API_KEY is required for EMAIL_DRIVER=resend");
   if (isProd && env.MUSIC_PROVIDER === "mock") problems.push("The mock music provider must not be used in production");
   if (isProd && env.REQUIRE_PAYMENT && env.PAYMENT_PROVIDER === "mock") problems.push("The mock payment provider must not be used in production");

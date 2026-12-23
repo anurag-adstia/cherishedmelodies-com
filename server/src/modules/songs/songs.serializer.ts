@@ -1,6 +1,7 @@
 import { env } from "../../config/env.js";
 import type { GenerationJob, Payment, SongAsset, SongLyrics, SongWithRelations } from "../../lib/models.js";
 import { storageProvider } from "../../providers/storage/index.js";
+import { isPreviewLocked } from "../funnel/funnel.service.js";
 
 export type { SongWithRelations } from "../../lib/models.js";
 
@@ -67,7 +68,8 @@ export async function serializeSong(song: SongWithRelations) {
     shareToken: song.shareToken,
     lyrics: song.lyrics.map(serializeLyrics),
     jobs: song.jobs.map(serializeJob),
-    assets: await Promise.all(song.assets.map((a) => serializeAsset(a))),
+    // Funnel songs: full audio only after purchase (the preview page plays a clip).
+    assets: await Promise.all(song.assets.filter((a) => a.assetType !== "audio" || !isPreviewLocked(song)).map((a) => serializeAsset(a))),
     payments: song.payments.map(serializePayment),
     createdAt: song.createdAt,
     updatedAt: song.updatedAt,

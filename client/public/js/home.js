@@ -551,14 +551,32 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+    error.textContent = 'This email is invalid.';
     error.hidden = ok;
     if (!ok) return;
-    // No backend yet: hook an email service here (input.value.trim()).
-    if (window.dataLayer) window.dataLayer.push({ event: 'popup_email_submitted' });
-    popup.querySelector('[data-cm-popup-step="form"]').hidden = true;
-    popup.querySelector('[data-cm-popup-step="done"]').hidden = false;
-    if (timer) clearInterval(timer);
-    try { localStorage.setItem(KEY, String(Date.now())); } catch (e2) {}
+    // Saved on the server, which emails the discount code and applies it at
+    // checkout for this email (the reference site does this with Klaviyo).
+    var button = form.querySelector('button[type="submit"], .cm-popup-claim');
+    if (button) button.disabled = true;
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: input.value.trim(), source: 'popup' }),
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('subscribe failed with status ' + res.status);
+        if (window.dataLayer) window.dataLayer.push({ event: 'popup_email_submitted' });
+        popup.querySelector('[data-cm-popup-step="form"]').hidden = true;
+        popup.querySelector('[data-cm-popup-step="done"]').hidden = false;
+        if (timer) clearInterval(timer);
+        try { localStorage.setItem(KEY, String(Date.now())); } catch (e2) {}
+      })
+      .catch(function (err) {
+        console.error(err);
+        error.textContent = 'Something went wrong. Please try again.';
+        error.hidden = false;
+      })
+      .then(function () { if (button) button.disabled = false; });
   });
 
   setTimeout(open, DELAY_MS);

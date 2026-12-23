@@ -838,7 +838,7 @@ function cmFormatLyrics(content) {
           // in submitStoryForm's success handler above.
           clearDraft();
           window.location.href =
-            (CM_FUNNEL.preview || '/') + '?song=' + encodeURIComponent(data.id);
+            (CM_FUNNEL.preview || '/') + '?songOrderId=' + encodeURIComponent(data.id);
         })
         .catch(function (err) {
           console.error('lyrics confirm failed', err);
