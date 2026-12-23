@@ -434,3 +434,22 @@ html.cm-popup-open {
 #reviews .cm-occasion-link:hover {
   text-decoration: underline !important;
 }
+
+/* ---------- gift guide article (/gift-guide) ---------- */
+.cm-guide { max-width: 720px; }
+.cm-text-page .cm-guide-kicker { color: #f43f5e; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; margin: 0 0 8px; }
+.cm-text-page .cm-guide-lede { font-size: 18px; }
+.cm-guide-hero { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; margin: 16px 0 8px; }
+.cm-guide h2 { font-family: var(--font-heading-family); font-size: 22px; line-height: 1.3; margin: 0 0 8px; color: #1c1917; }
+.cm-guide section { margin-top: 36px; }
+.cm-guide ul, .cm-guide section ol { color: #57534e; line-height: 1.7; padding-left: 1.2em; }
+.cm-guide-list { list-style: none; padding: 0; margin: 32px 0 0; }
+.cm-guide-item { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid #f0e9e6; }
+.cm-guide-item img { width: 160px; height: 120px; object-fit: cover; border-radius: 12px; }
+.cm-guide-num { color: #f43f5e; }
+.cm-guide-box { background: #fff5f6; border-radius: 16px; padding: 24px; }
+.cm-guide-final { text-align: center; }
+@media (max-width: 600px) {
+  .cm-guide-item { grid-template-columns: 1fr; }
+  .cm-guide-item img { width: 100%; height: 180px; }
+}
