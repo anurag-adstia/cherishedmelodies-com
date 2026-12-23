@@ -8,11 +8,11 @@ Three identical copies of the songtoremember.co funnel. Each has its own code:
 
 | Funnel | Landing page | Song form | Song preview + offer | Bought song |
 | --- | --- | --- | --- | --- |
-| A (also `/`) | `/landers/0560zbddh` | `/cherished-musical-memories/0560zbddh` | `/cherished-musical-memories/0560zbddh/preview` | `/cherished-musical-memories/0560zbddh/song` |
+| A | `/` | `/cherished-musical-memories/0560zbddh` | `/cherished-musical-memories/0560zbddh/preview` | `/cherished-musical-memories/0560zbddh/song` |
 | B | `/landers/8546ejxtv` | `/cherished-musical-memories/8546ejxtv` | `/cherished-musical-memories/8546ejxtv/preview` | `/cherished-musical-memories/8546ejxtv/song` |
 | C | `/landers/5048xkhyy` | `/cherished-musical-memories/5048xkhyy` | `/cherished-musical-memories/5048xkhyy/preview` | `/cherished-musical-memories/5048xkhyy/song` |
 
-Codes live in `client/app/lib/funnels.ts`. Every link on a funnel's pages stays inside that funnel. The old paths `/products/personalized-song` and `/pages/preview` redirect to funnel A.
+Codes live in `client/app/lib/funnels.ts`. Funnel A's landing page is the site root; `/landers/0560zbddh` redirects to `/`. Every link on a funnel's pages stays inside that funnel. The old paths `/products/personalized-song` and `/pages/preview` redirect to funnel A.
 
 ## How a song is made and sold
 

@@ -24,7 +24,8 @@ function contentDir(): string {
 export function funnelContent(file: string, funnel: Funnel): string {
   return readContent(file)
     .replaceAll('href="/products/personalized-song', `href="${quizPath(funnel)}`)
-    .replaceAll('href="/"', `href="${landerPath(funnel)}"`);
+    .replaceAll('href="/"', `href="${landerPath(funnel)}"`)
+    .replaceAll('data-variant-id="cherished-melodies-song"', `data-variant-id="cherished-melodies-song" data-lander="${landerPath(funnel)}"`);
 }
 
 /** Header and footer of the site, taken from the product page markup. */

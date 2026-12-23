@@ -549,7 +549,7 @@ function cmFormatLyrics(content) {
       // job now lives instead, since the plan was for Back to be the only
       // navigation control in the form, on every step including the first.
       if (currentStep === 1) {
-        window.location.href = CM_FUNNEL.lander;
+        window.location.href = root.dataset.lander || CM_FUNNEL.lander;
         return;
       }
       // 2026-12-01: previous step in stepOrder() (Christmas has 'xmas').
