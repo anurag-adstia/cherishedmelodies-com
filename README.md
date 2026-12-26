@@ -36,6 +36,31 @@ server/   Express 5 API: guest sessions, songs, lyrics, generation queue, email,
 
 One process serves both: Express handles `/api`, and Next.js handles everything else, on one port.
 
+## Tracking
+
+Same stack as the other Adstia sites:
+
+| Tracker | How it is loaded | Set with |
+|---|---|---|
+| GTM | root layout | `NEXT_PUBLIC_GTM_CONTAINER_ID` |
+| Microsoft Clarity | through the GTM container (add the Clarity tag there); the site sends identify, session tags and events | GTM |
+| Jitsu | `jitsu-script.js` (adstia-scripts), sends `page_view` itself | `NEXT_PUBLIC_JITSU_URL` |
+| Voluum | `voluum-scripts.js` | `NEXT_PUBLIC_VOLUUM_URL` |
+| adstia-scripts, UA parser | FunnelLayout | `NEXT_PUBLIC_IP_ADDRESS_API_KEY` |
+| Adstia lead store | POST to server.adstiacms.com on every lead | always on |
+| Pabbly | through server.adstiacms.com on every lead | `NEXT_PUBLIC_PABBLY_WEBHOOK_URL` (empty = off) |
+
+Funnel events go through `window.cmTrack` (`client/public/js/cm-tracking.js`), which sends each one to every configured provider with the same names and payloads as `adstia-sites/_shared/tracking`:
+
+| When | Jitsu | GTM dataLayer | Clarity | Lead store / Pabbly |
+|---|---|---|---|---|
+| A lander link into the song form is clicked | `cta_click` | `ctaButtonClick` | `cta_click` | |
+| A song-form step is shown | | | `quiz_step<N>_view` | |
+| A song-form step is answered | `quiz_data` | `quiz` | | |
+| Name and email given (end of the questions) | `lead_submit` | `Lead` | `quiz_submit` | both |
+
+Every Jitsu event also carries `company` (`NEXT_PUBLIC_COMPANY`), `page_type`, `traffic` (`qa` on localhost, netlify.app or `?qa=1`), `test_id` and `test_variant`. Short answers (relationship, name, occasion, voice, genre, email) are stored in `localStorage.quizValues`; the free-text story answers are tracked as answered, never with their text.
+
 ## Run locally (free: mock lyrics, mock music, emails written to the log)
 
 ```bash

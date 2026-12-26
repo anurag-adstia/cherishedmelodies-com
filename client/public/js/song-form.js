@@ -485,12 +485,61 @@ function cmFormatLyrics(content) {
       }
     }
 
+    // Adstia tracking (public/js/cm-tracking.js): the same per-step events as
+    // the other Adstia funnels. Short answers are stored in quizValues and sent
+    // as the answer; the free-text story steps (qualities, memories, message,
+    // Christmas story) are tracked as answered, without their text.
+    function cmt() { return window.cmTrack || null; }
+    var leadSubmitSent = false; // once per form, even if the lyrics step is retried
+    var STORY_TEXT_STEPS = { 4: 'qualities', 5: 'memories', 6: 'message', xmas: 'christmasStory' };
+    function stepAnswers(step) {
+      var other = function (value, input) { return value === 'Other' && input && input.value.trim() ? input.value.trim() : value; };
+      if (String(step) === '1') return { relationship: other(relationship, relationshipOtherInput), recipientName: recipientNameInput.value.trim() };
+      if (String(step) === '2') return { occasion: other(occasion, occasionOtherInput), voice: voice };
+      if (String(step) === '3') {
+        var a3 = { genre: genre, styleReference: styleReferenceInput ? styleReferenceInput.value.trim().slice(0, 100) : '' };
+        if (occasion === 'Christmas') a3.christmasSounds = christmasSounds === 'on' ? 'on' : 'off';
+        return a3;
+      }
+      if (String(step) === '7') {
+        var full = yourNameInput.value.trim();
+        var space = full.indexOf(' ');
+        return { fname: space > 0 ? full.slice(0, space) : full, lname: space > 0 ? full.slice(space + 1).trim() : '', email: yourEmailInput.value.trim() };
+      }
+      return {};
+    }
+    function trackStepAnswered(step) {
+      var t = cmt();
+      if (!t) return;
+      try {
+        var idx = stepIndex(step);
+        var order = stepOrder();
+        var prev = idx > 0 ? String(order[idx - 1]) : '';
+        var next = idx >= 0 && idx < order.length - 1 ? String(order[idx + 1]) : '';
+        var textKey = STORY_TEXT_STEPS[step];
+        var answers = stepAnswers(step);
+        t.saveAnswers(answers);
+        var keys = textKey ? [textKey] : Object.keys(answers);
+        keys.forEach(function (key) {
+          t('quiz_data', {
+            questionKey: key,
+            questionType: textKey ? 'textarea' : (key === 'recipientName' || key === 'fname' || key === 'lname' || key === 'email' || key === 'styleReference' ? 'text' : 'choice'),
+            answer: textKey ? 'answered' : answers[key],
+            currentStep: String(step),
+            previousStep: prev,
+            nextStep: next,
+          });
+        });
+      } catch (e) { /* tracking never blocks the form */ }
+    }
+
     function goToStep(step) {
       // 2026-12-01: valid steps come from stepOrder() (adds 'xmas' for
       // Christmas); data-step is compared as a string for the same reason.
       if (stepIndex(step) === -1) return;
       currentStep = step;
       fireStepView(step);
+      if (cmt()) cmt().stepView(step);
 
       stepEls.forEach(function (el) {
         el.classList.toggle('active', String(el.dataset.step) === String(currentStep));
@@ -934,7 +983,11 @@ function cmFormatLyrics(content) {
 
       if (!isStepValid(currentStep)) return;
 
+      if (currentStep !== TOTAL_STEPS) trackStepAnswered(currentStep);
+
       if (currentStep === STORY_STEP) {
+        // The visitor has given their name and email: a lead, as on the other Adstia funnels.
+        if (cmt() && !leadSubmitSent) { leadSubmitSent = true; cmt()('lead_submit', {}); }
         submitStoryForm();
         return;
       }

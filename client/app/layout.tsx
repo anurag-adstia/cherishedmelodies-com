@@ -20,6 +20,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="js">
       <body className="gradient link-btns--arrow action-btns--center">
+        {/* cmTrack(): funnel events to Jitsu, GTM, Clarity, the Adstia lead store and Pabbly (see the file). */}
+        <Script src="/js/cm-tracking.js" strategy="beforeInteractive" />
         {gtmId && (
           <>
             <Script id="gtm-script" strategy="afterInteractive">
