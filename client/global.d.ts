@@ -30,5 +30,12 @@ declare global {
     VoluumScripts?: any;
 
     clarity?: any;
+
+    /** public/js/cm-tracking.js */
+    cmTrack?: ((event: "cta_click" | "quiz_data" | "lead_submit", data?: Record<string, unknown>) => void) & {
+      stepView: (step: string | number) => void;
+      saveAnswers: (values: Record<string, unknown>) => void;
+      tagClarity: () => void;
+    };
   }
 }
